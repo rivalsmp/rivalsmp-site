@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="RIVALS SMP (rivalsmp.com): a competitive, story-driven multiplayer server. Join a rivalry, apply as a creator, editor, or staff member, and write your own lore." />
+  <meta name="description" content="rivalsmp.com: a competitive, story-driven multiplayer server. Join a rivalry, apply as a creator, editor, or staff member, and write your own lore." />
   <title>RIVALS SMP | rivalsmp.com | Compete. Clash. Legend.</title>
   <style>
-    /* =========================================================
-       RIVALS SMP: THEME & BASE STYLES
-       ========================================================= */
     :root {
       --bg: #07090f;
       --bg-2: #0d121d;
@@ -18,7 +15,6 @@
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #e6e9f2;
       --muted: #8b93a7;
-
       --red: #ff2a55;
       --red-dim: rgba(255, 42, 85, 0.18);
       --blue: #2563eb;
@@ -29,33 +25,23 @@
       --danger: #ff5c7a;
       --ok: #34d399;
       --discord: #5865f2;
-
       --radius: 16px;
       --radius-sm: 10px;
       --nav-h: 68px;
       --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--text);
-      background: var(--bg);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      font-size: 16px; line-height: 1.6; color: var(--text); background: var(--bg);
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
     }
-    /* Fixed ambient glows, cheap to paint */
     body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
+      content: ""; position: fixed; inset: 0; z-index: -1;
       background:
         radial-gradient(900px 600px at 0% 0%, rgba(255, 42, 85, 0.10), transparent 60%),
         radial-gradient(900px 600px at 100% 20%, rgba(37, 99, 235, 0.14), transparent 60%),
@@ -88,22 +74,13 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .glass {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--shadow);
     }
     .muted { color: var(--muted); }
     .small { font-size: 0.8rem; }
     .empty { color: var(--muted); font-size: 0.92rem; }
-    /* Arabic text sits in its own right-to-left span so it never flips the layout */
-    .ar { direction: rtl; unicode-bidi: isolate; display: inline-block; }
 
-    /* =========================================================
-       BUTTONS
-       ========================================================= */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 12px 22px; border-radius: 999px; border: 1px solid transparent;
@@ -113,11 +90,7 @@
     }
     .btn:hover { transform: translateY(-2px); text-decoration: none; }
     .btn:active { transform: translateY(0) scale(0.98); }
-    .btn-primary {
-      color: #fff;
-      background: linear-gradient(120deg, var(--red), #e11d48 45%, var(--blue));
-      box-shadow: 0 8px 30px -8px rgba(255, 42, 85, 0.55);
-    }
+    .btn-primary { color: #fff; background: linear-gradient(120deg, var(--red), #e11d48 45%, var(--blue)); box-shadow: 0 8px 30px -8px rgba(255, 42, 85, 0.55); }
     .btn-primary:hover { box-shadow: 0 12px 36px -6px rgba(255, 42, 85, 0.7); }
     .btn-ghost { color: var(--text); background: rgba(255, 255, 255, 0.04); border-color: var(--border-strong); }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--gold); color: var(--gold); }
@@ -131,75 +104,32 @@
     .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
     .btn-copied { background: var(--ok) !important; color: #06140e !important; }
 
-    /* =========================================================
-       SERVER BANNER
-       The banner is an image at ./assets/rivals-banner.png. If it
-       is missing, the styled "RI" / "VALS" fallback is shown.
-       Classes:
-         .is-loaded  -> image loaded, fallback hidden (set by JS)
-         .impact     -> brief flash when the clash lands (set by JS)
-       ========================================================= */
     .banner {
-      position: relative;
-      width: 100%;
-      max-width: 560px;
-      aspect-ratio: 16 / 9;
-      border-radius: 20px;
-      overflow: hidden;
-      isolation: isolate;
+      position: relative; width: 100%; max-width: 560px; aspect-ratio: 16 / 9;
+      border-radius: 20px; overflow: hidden; isolation: isolate;
       background: radial-gradient(ellipse at 50% 50%, #0c1120 0%, #05070c 72%);
       border: 1px solid rgba(250, 204, 21, 0.5);
       animation: bannerPulse 5s ease-in-out infinite;
     }
-    /* Red and blue glow that alternates, like the two factions trading energy */
     @keyframes bannerPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.06), 0 0 50px -12px rgba(255, 42, 85, 0.55), 0 0 30px -18px rgba(56, 189, 248, 0.25), 0 30px 60px -30px #000;
-      }
-      50% {
-        box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.06), 0 0 30px -18px rgba(255, 42, 85, 0.25), 0 0 50px -12px rgba(56, 189, 248, 0.55), 0 30px 60px -30px #000;
-      }
+      0%, 100% { box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.06), 0 0 50px -12px rgba(255, 42, 85, 0.55), 0 0 30px -18px rgba(56, 189, 248, 0.25), 0 30px 60px -30px #000; }
+      50% { box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.06), 0 0 30px -18px rgba(255, 42, 85, 0.25), 0 0 50px -12px rgba(56, 189, 248, 0.55), 0 30px 60px -30px #000; }
     }
-    /* The image sits on the black background and is inset so the frame never covers it */
     .banner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 9%;
-      display: none;
-      z-index: 1;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; padding: 9%; display: none; z-index: 1;
       filter: drop-shadow(0 0 12px rgba(255, 42, 85, 0.25)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.25));
     }
     .banner.is-loaded img { display: block; }
-
-    /* Styled fallback mark, used until the image file exists */
     .banner-fallback {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.04em;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      line-height: 1;
-      font-size: clamp(3.2rem, 13vw, 6.5rem);
+      position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
+      gap: 0.04em; font-weight: 900; letter-spacing: 0.02em; line-height: 1; font-size: clamp(3.2rem, 13vw, 6.5rem);
     }
     .banner.is-loaded .banner-fallback { display: none; }
-    .banner-fallback .f-ri   { color: var(--red);  text-shadow: 0 0 22px rgba(255, 42, 85, 0.75); }
-    .banner-fallback .f-vals { color: #3b82f6;     text-shadow: 0 0 22px rgba(37, 99, 235, 0.85); }
-
-    /* Gold corner frame drawn with gradients (no extra image needed) */
+    .banner-fallback .f-ri { color: var(--red); text-shadow: 0 0 22px rgba(255, 42, 85, 0.75); }
+    .banner-fallback .f-vals { color: #3b82f6; text-shadow: 0 0 22px rgba(37, 99, 235, 0.85); }
     .banner-frame {
-      position: absolute;
-      inset: 10px;
-      border-radius: 12px;
-      pointer-events: none;
-      z-index: 3;
-      --g: var(--gold);
+      position: absolute; inset: 10px; border-radius: 12px; pointer-events: none; z-index: 3; --g: var(--gold);
       background:
         linear-gradient(var(--g), var(--g)) top left / 26px 2px no-repeat,
         linear-gradient(var(--g), var(--g)) top left / 2px 26px no-repeat,
@@ -211,54 +141,27 @@
         linear-gradient(var(--g), var(--g)) bottom right / 2px 26px no-repeat;
       opacity: 0.85;
     }
-
-    /* Light sweep across the banner */
     .banner-sweep {
-      position: absolute;
-      top: -10%;
-      bottom: -10%;
-      left: -45%;
-      width: 35%;
-      z-index: 2;
-      pointer-events: none;
+      position: absolute; top: -10%; bottom: -10%; left: -45%; width: 35%; z-index: 2; pointer-events: none;
       background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.14) 45%, rgba(250, 204, 21, 0.14) 55%, transparent 100%);
-      transform: skewX(-18deg);
-      animation: sweep 6s ease-in-out infinite;
+      transform: skewX(-18deg); animation: sweep 6s ease-in-out infinite;
     }
-    @keyframes sweep {
-      0%   { left: -45%; }
-      55%, 100% { left: 125%; }
-    }
-
-    /* Impact flash, fired by the clash timeline in JS */
+    @keyframes sweep { 0% { left: -45%; } 55%, 100% { left: 125%; } }
     .banner-flash {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      opacity: 0;
+      position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
       background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.38), rgba(255, 42, 85, 0.12) 35%, transparent 65%);
     }
     .banner.impact .banner-flash { animation: flash .5s ease-out; }
     @keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
-
-    /* Compact brand mark for the navbar and footer */
     .banner-mini {
-      width: 118px;
-      max-width: none;
-      height: 42px;
-      aspect-ratio: auto;
-      flex: 0 0 auto;
-      border-radius: 10px;
-      animation: none;
+      width: 118px; max-width: none; height: 42px; aspect-ratio: auto; flex: 0 0 auto; border-radius: 10px; animation: none;
       box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.06), 0 0 22px -8px rgba(255, 42, 85, 0.45), 0 0 22px -8px rgba(56, 189, 248, 0.45);
     }
     .banner-mini img { padding: 4px 8px; }
     .banner-mini .banner-fallback { font-size: 1.05rem; }
     .banner-mini .banner-sweep { animation-duration: 5s; }
     .banner-mini .banner-frame {
-      inset: 4px;
-      border-radius: 6px;
+      inset: 4px; border-radius: 6px;
       background:
         linear-gradient(var(--g), var(--g)) top left / 10px 2px no-repeat,
         linear-gradient(var(--g), var(--g)) top left / 2px 10px no-repeat,
@@ -270,20 +173,13 @@
         linear-gradient(var(--g), var(--g)) bottom right / 2px 10px no-repeat;
     }
 
-    /* =========================================================
-       NAVBAR
-       Layout: [brand mark + site title] [links] [Join Discord + menu]
-       ========================================================= */
     .nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--nav-h);
-      transition: background .3s, border-color .3s, box-shadow .3s;
-      border-bottom: 1px solid transparent;
+      transition: background .3s, border-color .3s, box-shadow .3s; border-bottom: 1px solid transparent;
     }
     .nav.scrolled {
-      background: rgba(7, 9, 15, 0.8);
-      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-      border-bottom-color: var(--border);
-      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.8);
+      background: rgba(7, 9, 15, 0.8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border-bottom-color: var(--border); box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.8);
     }
     .nav .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: 0.08em; color: var(--text); min-width: 0; }
@@ -309,17 +205,9 @@
     }
     .menu-toggle svg { width: 20px; height: 20px; }
 
-    /* =========================================================
-       HERO
-       Layout: banner showcase -> title -> description -> actions,
-       with the energy clash stage beside it on wide screens.
-       ========================================================= */
     .hero {
-      padding-top: calc(var(--nav-h) + clamp(32px, 6vw, 72px));
-      padding-bottom: 80px;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
+      padding-top: calc(var(--nav-h) + clamp(32px, 6vw, 72px)); padding-bottom: 80px;
+      min-height: 100vh; display: flex; align-items: center;
     }
     .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
     .hero-badge {
@@ -334,17 +222,10 @@
       100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
     }
     .hero-banner-wrap { margin-bottom: 26px; }
-    .hero-title {
-      font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 900; line-height: 0.95;
-      letter-spacing: -0.02em; margin: 0;
-    }
+    .hero-title { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; margin: 0; }
     .hero-subtitle {
-      font-size: clamp(0.95rem, 2vw, 1.1rem);
-      font-weight: 800;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin: 18px 0 14px;
+      font-size: clamp(0.95rem, 2vw, 1.1rem); font-weight: 800; letter-spacing: 0.32em;
+      text-transform: uppercase; color: var(--gold); margin: 18px 0 14px;
     }
     .hero-hook { font-size: clamp(1.05rem, 2vw, 1.2rem); color: #c3c9d8; max-width: 540px; }
     .hero-hook strong { color: var(--gold); font-weight: 700; }
@@ -357,82 +238,33 @@
     .stat:nth-child(2) strong { color: var(--sky); }
     .stat:nth-child(3) strong { color: var(--gold); }
 
-    /* =========================================================
-       ENERGY CLASH STAGE
-       Canvas-only visual: no figures and no text labels.
-       ========================================================= */
     .stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3.4;
-      min-height: 300px;
-      border-radius: 24px;
-      overflow: hidden;
-      isolation: isolate;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.08), transparent 50%),
-        linear-gradient(180deg, #0d121d 0%, #07090f 100%);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow), inset 0 0 80px rgba(0, 0, 0, 0.5);
+      position: relative; width: 100%; aspect-ratio: 4 / 3.4; min-height: 300px; border-radius: 24px;
+      overflow: hidden; isolation: isolate;
+      background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.08), transparent 50%), linear-gradient(180deg, #0d121d 0%, #07090f 100%);
+      border: 1px solid var(--border); box-shadow: var(--shadow), inset 0 0 80px rgba(0, 0, 0, 0.5);
     }
-    /* Inset gold hairline frame */
     .stage::after {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(250, 204, 21, 0.14);
-      border-radius: 16px;
-      pointer-events: none;
-      z-index: 4;
+      content: ""; position: absolute; inset: 12px; border: 1px solid rgba(250, 204, 21, 0.14);
+      border-radius: 16px; pointer-events: none; z-index: 4;
     }
-    /* Red on the left, blue on the right, so the arcs have a home */
     .stage-glow {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 0% 50%, rgba(255, 42, 85, 0.22), transparent 45%),
-        radial-gradient(circle at 100% 50%, rgba(56, 189, 248, 0.20), transparent 45%);
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(circle at 0% 50%, rgba(255, 42, 85, 0.22), transparent 45%), radial-gradient(circle at 100% 50%, rgba(56, 189, 248, 0.20), transparent 45%);
     }
-    #clash-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-    }
+    #clash-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 
-    /* =========================================================
-       SCROLL REVEAL
-       ========================================================= */
     .js .reveal {
       opacity: 0; transform: translateY(28px);
-      transition: opacity .8s var(--ease), transform .8s var(--ease);
-      transition-delay: var(--delay, 0ms);
+      transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--delay, 0ms);
     }
     .js .reveal.is-visible { opacity: 1; transform: none; }
 
-    /* =========================================================
-       RIVALS & LORE
-       ========================================================= */
     .rival-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .card {
-      position: relative; padding: 28px; overflow: hidden;
-      transition: transform .4s var(--ease), border-color .4s, box-shadow .4s;
-    }
-    .card::before {
-      content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .4s; pointer-events: none;
-      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), var(--spot, rgba(255,255,255,.06)), transparent 45%);
-    }
+    .card { position: relative; padding: 28px; overflow: hidden; transition: transform .4s var(--ease), border-color .4s, box-shadow .4s; }
     .card:hover { transform: translateY(-6px); }
-    .card:hover::before { opacity: 1; }
-    .card.red-card { --spot: rgba(255, 42, 85, 0.16); }
     .card.red-card:hover { border-color: rgba(255, 42, 85, 0.5); box-shadow: 0 24px 50px -20px rgba(255, 42, 85, 0.35); }
-    .card.blue-card { --spot: rgba(56, 189, 248, 0.16); }
     .card.blue-card:hover { border-color: rgba(56, 189, 248, 0.5); box-shadow: 0 24px 50px -20px rgba(56, 189, 248, 0.35); }
-    .card.gold-card { --spot: rgba(250, 204, 21, 0.14); }
     .card.gold-card:hover { border-color: rgba(250, 204, 21, 0.5); box-shadow: 0 24px 50px -20px rgba(250, 204, 21, 0.3); }
     .tag {
       display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
@@ -449,45 +281,34 @@
     .red-card li::before { background: var(--red); }
     .blue-card li::before { background: var(--sky); }
     .gold-card li::before { background: var(--gold); }
-
     .episodes { margin-top: 56px; }
     .episodes-title { text-align: center; font-size: 1.1rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 24px; }
     .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .episode {
-      padding: 22px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
-      transition: border-color .3s, background .3s;
-    }
-    .episode:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.05); }
+    .episode { padding: 22px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border); }
     .episode .ep-num { font-size: 0.78rem; font-weight: 800; color: var(--gold); letter-spacing: 0.12em; }
     .episode h4 { font-size: 1.1rem; margin: 6px 0 8px; }
     .episode p { color: var(--muted); font-size: 0.93rem; margin: 0; }
-
-    /* Server setup strip (Rivals & Server Highlights) */
+    a.episode { display: block; color: inherit; text-decoration: none; transition: transform .3s var(--ease), border-color .3s, background .3s; }
+    a.episode:hover { transform: translateY(-4px); border-color: rgba(250, 204, 21, 0.5); background: rgba(255, 255, 255, 0.05); text-decoration: none; }
+    .ep-watch { display: inline-block; margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: var(--gold); }
     .setup-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
     .setup-item { padding: 18px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
     .setup-item strong { display: block; color: var(--text); font-size: 0.95rem; margin-bottom: 4px; }
     .setup-item span { font-size: 0.85rem; color: var(--muted); }
 
-    /* =========================================================
-       APPLICATIONS HUB
-       ========================================================= */
     .apply-wrap { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: start; }
     .apply-side { position: sticky; top: calc(var(--nav-h) + 24px); padding: 26px; }
     .tabs { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
     .tab {
       display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
       padding: 16px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border); color: var(--muted); font: inherit; cursor: pointer;
-      transition: all .25s var(--ease);
+      border: 1px solid var(--border); color: var(--muted); font: inherit; cursor: pointer; transition: all .25s var(--ease);
     }
     .tab:hover { color: var(--text); border-color: var(--border-strong); transform: translateX(4px); }
     .tab[aria-selected="true"] { color: var(--text); border-color: var(--red); background: var(--red-dim); }
     .tab[data-tab="staff"][aria-selected="true"] { border-color: var(--sky); background: var(--blue-dim); }
     .tab[data-tab="editor"][aria-selected="true"] { border-color: var(--gold); background: var(--gold-dim); }
-    .tab .ico {
-      width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; display: grid; place-items: center;
-      background: rgba(255,255,255,0.05);
-    }
+    .tab .ico { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,0.05); }
     .tab .ico svg { width: 20px; height: 20px; }
     .tab-text { min-width: 0; }
     .tab strong { display: block; color: var(--text); font-size: 1rem; }
@@ -506,27 +327,18 @@
     }
     .status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
 
-    /* High-demand and high-acceptance notices for the Editor track */
     .track-notice { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
     .urgent-badge {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
       font-size: 0.82rem; font-weight: 800; color: #111;
-      background: linear-gradient(120deg, var(--gold), #fb923c);
-      box-shadow: 0 8px 24px -10px rgba(250, 204, 21, 0.7);
+      background: linear-gradient(120deg, var(--gold), #fb923c); box-shadow: 0 8px 24px -10px rgba(250, 204, 21, 0.7);
     }
-    .urgent-badge .hot-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: #111;
-      animation: hotPulse 1.6s infinite;
-    }
-    @keyframes hotPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: .35; transform: scale(.7); }
-    }
+    .urgent-badge .hot-dot { width: 8px; height: 8px; border-radius: 50%; background: #111; animation: hotPulse 1.6s infinite; }
+    @keyframes hotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
     .accept-badge {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
       font-size: 0.82rem; font-weight: 800; color: #06140e;
-      background: linear-gradient(120deg, var(--ok), #a7f3d0);
-      box-shadow: 0 8px 24px -10px rgba(52, 211, 153, 0.6);
+      background: linear-gradient(120deg, var(--ok), #a7f3d0); box-shadow: 0 8px 24px -10px rgba(52, 211, 153, 0.6);
     }
     .urgent-badge.sm, .accept-badge.sm { font-size: 0.7rem; padding: 4px 10px; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
@@ -549,12 +361,12 @@
       background: rgba(5, 8, 16, 0.6); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
       transition: border-color .2s, box-shadow .2s, background .2s;
     }
+    .input:disabled { opacity: .45; cursor: not-allowed; }
     .textarea { min-height: 110px; resize: vertical; }
     .select {
       appearance: none; padding-right: 36px;
       background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-      background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
-      background-size: 5px 5px; background-repeat: no-repeat;
+      background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat;
     }
     .select option { background: var(--surface-solid); color: var(--text); }
     .input::placeholder, .textarea::placeholder { color: #566076; }
@@ -574,7 +386,6 @@
     .form-actions .note { font-size: 0.82rem; color: var(--muted); max-width: 380px; margin: 0; }
     .form-actions .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .char-count { font-size: 0.75rem; color: var(--muted); text-align: right; }
-
     .output { grid-column: 1 / -1; display: none; flex-direction: column; gap: 12px; padding-top: 10px; animation: fadeIn .5s var(--ease); }
     .output.show { display: flex; }
     .output-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -590,7 +401,6 @@
     .msg-ok { color: var(--ok) !important; }
     .msg-err { color: var(--danger) !important; }
     .msg-warn { color: var(--gold) !important; }
-
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 140%); z-index: 300;
       padding: 12px 20px; border-radius: 999px; background: var(--surface-solid); border: 1px solid var(--gold);
@@ -599,26 +409,18 @@
     }
     .toast.show { transform: translate(-50%, 0); }
 
-    /* =========================================================
-       DISCORD JOIN FLOW
-       Shared step card used in the modal and after an application
-       is generated. Built from <template id="discord-step-tpl">.
-       ========================================================= */
     .discord-hook {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
       margin-top: 28px; padding: 20px 24px; border-radius: var(--radius);
-      background: linear-gradient(110deg, rgba(88, 101, 242, 0.18), rgba(37, 99, 235, 0.08));
-      border: 1px solid rgba(88, 101, 242, 0.4);
+      background: linear-gradient(110deg, rgba(88, 101, 242, 0.18), rgba(37, 99, 235, 0.08)); border: 1px solid rgba(88, 101, 242, 0.4);
     }
     .discord-hook p { margin: 0; color: #d6dbe7; }
     .discord-hook strong { color: #fff; }
-
     .discord-slot:empty { display: none; }
     .discord-step {
       display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: var(--radius);
       background: linear-gradient(120deg, rgba(88, 101, 242, 0.16), rgba(250, 204, 21, 0.06));
-      border: 1px solid rgba(88, 101, 242, 0.45);
-      animation: fadeIn .5s var(--ease);
+      border: 1px solid rgba(88, 101, 242, 0.45); animation: fadeIn .5s var(--ease);
     }
     .ds-badge {
       display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
@@ -634,22 +436,13 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem;
     }
     .ds-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    /* Modal (native <dialog>, so focus trapping and Escape come for free) */
-    .dc-modal {
-      border: 0; padding: 0; background: transparent; color: var(--text);
-      width: min(540px, 92vw); max-width: none; max-height: 90vh;
-    }
-    .dc-modal::backdrop {
-      background: rgba(3, 5, 10, 0.74);
-      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    }
+    .dc-modal { border: 0; padding: 0; background: transparent; color: var(--text); width: min(540px, 92vw); max-width: none; max-height: 90vh; }
+    .dc-modal::backdrop { background: rgba(3, 5, 10, 0.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     .dc-modal[open] .dc-card { animation: modalIn .4s var(--ease); }
     @keyframes modalIn { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
     .dc-card {
       position: relative; padding: 28px; border-radius: 20px; background: var(--bg-2);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(88, 101, 242, 0.4);
+      border: 1px solid rgba(250, 204, 21, 0.4); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(88, 101, 242, 0.4);
     }
     .dc-card h3 { font-size: 1.5rem; font-weight: 900; padding-right: 44px; margin-bottom: 6px; }
     .dc-card > p { color: var(--muted); margin-bottom: 18px; }
@@ -660,22 +453,14 @@
     }
     .dc-close:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* =========================================================
-       PRIVATE PORTAL (applicant files and sign-up)
-       ========================================================= */
     .portal-wrap { display: grid; grid-template-columns: 380px 1fr; gap: 26px; align-items: start; }
     .portal-card { padding: clamp(20px, 3vw, 30px); }
     .card-title { font-size: 1.2rem; font-weight: 900; margin-bottom: 6px; }
     .auth-form, .profile-form { grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
     .acct-email { font-weight: 700; color: var(--text); word-break: break-all; margin: 0 0 12px; }
     .acct-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
-    .notice {
-      padding: 16px; border-radius: var(--radius-sm); border: 1px solid rgba(250, 204, 21, 0.45);
-      background: var(--gold-dim); color: #e9e3c0; font-size: 0.9rem;
-    }
+    .notice { padding: 16px; border-radius: var(--radius-sm); border: 1px solid rgba(250, 204, 21, 0.45); background: var(--gold-dim); color: #e9e3c0; font-size: 0.9rem; }
     .notice code { color: var(--gold); font-size: 0.85em; }
-
-    /* Sign in / Create account segmented control */
     .seg {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin: 14px 0 4px;
       border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
@@ -686,19 +471,10 @@
     }
     .seg-btn:hover { color: var(--text); }
     .seg-btn[aria-pressed="true"] { color: #111; background: var(--gold); }
-    .seg-btn[aria-pressed="true"]:hover { color: #111; }
-
     .uid-box { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
-    .uid-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem;
-      color: var(--gold); word-break: break-all;
-    }
-
+    .uid-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--gold); word-break: break-all; }
     .file-list { margin-top: 16px; }
-    .sub-card {
-      padding: 18px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border); margin-bottom: 12px;
-    }
+    .sub-card { padding: 18px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.03); border: 1px solid var(--border); margin-bottom: 12px; }
     .sub-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 10px; flex-wrap: wrap; }
     .sub-head h4 { margin: 0 0 2px; font-size: 1rem; }
     .badge {
@@ -709,18 +485,12 @@
     .b-approved { color: var(--ok); background: rgba(52, 211, 153, 0.12); }
     .b-rejected { color: var(--danger); background: rgba(255, 92, 122, 0.12); }
     .b-none { color: var(--muted); background: rgba(255, 255, 255, 0.06); }
-    .decision {
-      padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border);
-      margin-top: 6px; font-size: 0.92rem; color: #c3c9d8;
-    }
+    .decision { padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-top: 6px; font-size: 0.92rem; color: #c3c9d8; }
     .decision p { margin: 0 0 8px; }
     .decision.approved { border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.05); }
     .decision.rejected { border-color: rgba(255, 92, 122, 0.4); background: rgba(255, 92, 122, 0.05); }
     .decision .btn { margin-top: 4px; }
 
-    /* =========================================================
-       STAFF & ADMIN REVIEW PANEL
-       ========================================================= */
     .admin-explainer { padding: clamp(20px, 3vw, 30px); margin-bottom: 22px; }
     .explain-list { margin: 0; padding-left: 20px; color: #c3c9d8; display: flex; flex-direction: column; gap: 10px; font-size: 0.93rem; }
     .explain-list strong { color: var(--text); }
@@ -742,8 +512,6 @@
     .decision-form { display: grid; gap: 10px; margin-top: 12px; }
     .decision-form .row { display: flex; gap: 10px; flex-wrap: wrap; }
     .decision-form .textarea { min-height: 80px; }
-
-    /* Lookup: a flex row instead of the global two-column form grid */
     .lookup-panel-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .lookup-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
     .lookup-form .input { flex: 1 1 260px; width: auto; }
@@ -753,22 +521,15 @@
       padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
     }
     .track-name { font-weight: 700; font-size: 0.9rem; }
-    .person-card .ds-actions { margin-top: 4px; }
     .queue-scope {
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
       padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 0.9rem;
       background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.35);
     }
-    .notice-soft {
-      padding: 14px; border-radius: var(--radius-sm); border: 1px dashed var(--border-strong);
-      color: var(--muted); font-size: 0.9rem;
-    }
+    .notice-soft { padding: 14px; border-radius: var(--radius-sm); border: 1px dashed var(--border-strong); color: var(--muted); font-size: 0.9rem; }
     .lookup-results { margin-top: 16px; }
     .lookup-results:empty { margin-top: 0; }
 
-    /* =========================================================
-       TEAM & FOOTER
-       ========================================================= */
     .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
     .team-card { padding: 24px 20px; text-align: left; transition: transform .35s var(--ease), border-color .35s; }
     .team-card:hover { transform: translateY(-5px); border-color: var(--border-strong); }
@@ -779,9 +540,6 @@
     .team-icon svg { width: 22px; height: 22px; }
     .team-card h4 { font-size: 1.02rem; margin-bottom: 6px; }
     .team-card p { font-size: 0.87rem; color: var(--muted); margin: 0; }
-    .team-card.r:hover { border-color: rgba(255, 42, 85, .5); }
-    .team-card.b:hover { border-color: rgba(56, 189, 248, .5); }
-    .team-card.g:hover { border-color: rgba(250, 204, 21, .5); }
     .team-icon.r { color: var(--red); }
     .team-icon.b { color: var(--sky); }
     .team-icon.g { color: var(--gold); }
@@ -795,9 +553,6 @@
     .footer-sign strong { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--gold); font-weight: 700; }
     .copyright { width: 100%; font-size: 0.8rem; color: #4b5468; margin: 0; }
 
-    /* =========================================================
-       RESPONSIVE
-       ========================================================= */
     @media (max-width: 1024px) {
       .rival-grid { grid-template-columns: 1fr 1fr; }
       .rival-grid .card:last-child { grid-column: 1 / -1; }
@@ -806,8 +561,7 @@
       .apply-side { position: static; }
       .tabs { flex-direction: row; }
       .tab { flex: 1; }
-      .tab small { display: none; }
-      .tab-flag { display: none; }
+      .tab small, .tab-flag { display: none; }
       .setup-strip { grid-template-columns: repeat(2, 1fr); }
       .portal-wrap { grid-template-columns: 1fr; }
     }
@@ -852,19 +606,10 @@
       .hero-stats .stat strong { font-size: 1.15rem; }
       .banner-fallback { font-size: clamp(2.6rem, 17vw, 4rem); }
       .dc-card { padding: 22px; }
-      .dl { grid-template-columns: 1fr; }
     }
-
-    /* =========================================================
-       REDUCED MOTION
-       ========================================================= */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       .js .reveal { opacity: 1; transform: none; }
       .banner-sweep { display: none; }
     }
@@ -872,22 +617,6 @@
 </head>
 <body>
 
-  <!-- =======================================================
-       BANNER TEMPLATE NOTES
-       Every banner uses the same structure:
-         .banner (container)
-           img              -> ./assets/rivals-banner.png (shown when it loads)
-           .banner-fallback -> "RI" / "VALS" mark (shown when the image is missing)
-           .banner-sweep, .banner-flash, .banner-frame -> decorative motion layers
-       JS wires up load/error handling in initBanners().
-       ======================================================= -->
-
-  <!-- =======================================================
-       DISCORD STEP TEMPLATE
-       Cloned by createDiscordStep() in the modal and after an
-       application is generated. Links and invite text are filled in
-       by JS from CONFIG.DISCORD_INVITE.
-       ======================================================= -->
   <template id="discord-step-tpl">
     <div class="discord-step">
       <div>
@@ -908,20 +637,12 @@
     </div>
   </template>
 
-  <!-- =======================================================
-       NAVBAR
-       Brand mark + site title on the left, links in the middle,
-       Join Discord and the mobile menu on the right.
-       ======================================================= -->
   <header class="nav" id="top">
     <div class="container">
       <a href="#overview" class="brand" aria-label="RIVALS SMP home">
-        <!-- Small banner mark beside the site title -->
         <span class="banner banner-mini" data-banner>
           <img src="./assets/rivals-banner.png" alt="" />
-          <span class="banner-fallback" aria-hidden="true">
-            <span class="f-ri">RI</span><span class="f-vals">VALS</span>
-          </span>
+          <span class="banner-fallback" aria-hidden="true"><span class="f-ri">RI</span><span class="f-vals">VALS</span></span>
           <span class="banner-sweep" aria-hidden="true"></span>
           <span class="banner-flash" aria-hidden="true"></span>
           <span class="banner-frame" aria-hidden="true"></span>
@@ -931,7 +652,6 @@
           <span class="brand-domain">rivalsmp.com</span>
         </span>
       </a>
-
       <ul class="nav-links" id="nav-links">
         <li><a href="#overview" data-nav>Overview</a></li>
         <li><a href="#rivals" data-nav>Rivals &amp; Lore</a></li>
@@ -940,9 +660,7 @@
         <li hidden data-admin-link><a href="#admin" data-nav>Staff &amp; Admin</a></li>
         <li><a href="#team" data-nav>Team</a></li>
       </ul>
-
       <div class="nav-cta">
-        <!-- Opens the join step; href keeps the direct invite working without JS -->
         <a class="btn btn-gold btn-sm" href="https://discord.gg/jjExp8BTAD" data-discord-modal>Join Discord</a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -954,29 +672,19 @@
   </header>
 
   <main>
-    <!-- =======================================================
-         HERO
-         Banner showcase above the title, short description and
-         actions on the left; the energy clash stage on the right.
-         ======================================================= -->
     <section class="hero" id="overview">
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="hero-badge reveal"><span class="live-dot"></span> Season 1 is live</span>
-
-          <!-- Full-size server banner showcase -->
           <div class="hero-banner-wrap reveal" style="--delay:60ms">
             <div class="banner" data-banner>
               <img src="./assets/rivals-banner.png" alt="RIVALS SMP server banner" />
-              <div class="banner-fallback" aria-hidden="true">
-                <span class="f-ri">RI</span><span class="f-vals">VALS</span>
-              </div>
+              <div class="banner-fallback" aria-hidden="true"><span class="f-ri">RI</span><span class="f-vals">VALS</span></div>
               <span class="banner-sweep" aria-hidden="true"></span>
               <span class="banner-flash" aria-hidden="true"></span>
               <span class="banner-frame" aria-hidden="true"></span>
             </div>
           </div>
-
           <h1 class="hero-title reveal" style="--delay:100ms">RIVALS <span class="grad-text">SMP</span></h1>
           <p class="hero-subtitle reveal" style="--delay:120ms">Compete &middot; Clash &middot; Legend</p>
           <p class="hero-hook reveal" style="--delay:160ms">
@@ -994,8 +702,6 @@
             <div class="stat"><strong>24/7</strong><span>Server Uptime</span></div>
           </div>
         </div>
-
-        <!-- Energy clash stage: drawn entirely on canvas by initClashShowcase() -->
         <div class="stage reveal" style="--delay:200ms" id="stage" role="img" aria-label="Animated energy clash between the red and blue rival factions, with gold sparks at the point of impact">
           <div class="stage-glow" aria-hidden="true"></div>
           <canvas id="clash-canvas" aria-hidden="true"></canvas>
@@ -1003,9 +709,6 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         RIVALS & SERVER HIGHLIGHTS
-         ======================================================= -->
     <section id="rivals">
       <div class="container">
         <div class="section-head reveal">
@@ -1013,7 +716,6 @@
           <h2>Pick a side. <span class="grad-text">Write the story.</span></h2>
           <p>Every faction has a history, a grudge, and a reason to win. Your actions become the next chapter.</p>
         </div>
-
         <div class="rival-grid">
           <article class="card glass red-card reveal" style="--delay:0ms">
             <span class="tag red">Faction I &middot; Red</span>
@@ -1026,7 +728,6 @@
               <li>Bounty system against Syndicate leaders</li>
             </ul>
           </article>
-
           <article class="card glass blue-card reveal" style="--delay:120ms">
             <span class="tag blue">Faction II &middot; Blue</span>
             <h3>The Azure Syndicate</h3>
@@ -1038,7 +739,6 @@
               <li>Strategic council votes each episode</li>
             </ul>
           </article>
-
           <article class="card glass gold-card reveal" style="--delay:240ms">
             <span class="tag gold">Neutral &middot; Gold</span>
             <h3>The Golden Ledger</h3>
@@ -1051,44 +751,38 @@
             </ul>
           </article>
         </div>
-
-        <!-- Server setup highlights -->
         <div class="setup-strip">
           <div class="setup-item reveal" style="--delay:0ms"><strong>Story Arcs</strong><span>Each season runs as a connected storyline with clear chapters.</span></div>
           <div class="setup-item reveal" style="--delay:80ms"><strong>POV Flow</strong><span>Weekly point-of-view clips follow the rivalry from both sides.</span></div>
           <div class="setup-item reveal" style="--delay:160ms"><strong>Fair Play</strong><span>Clear rules, a neutral Ledger, and transparent dispute handling.</span></div>
           <div class="setup-item reveal" style="--delay:240ms"><strong>Always On</strong><span>Hosted 24/7 with a community Discord for every update.</span></div>
         </div>
-
         <div class="episodes">
-          <p class="episodes-title reveal">Season 1 Episodes</p>
+          <p class="episodes-title reveal">Featured Episodes · TheKingSilva</p>
           <div class="timeline">
-            <!-- Replace these placeholders with your real episode titles -->
-            <article class="episode reveal" style="--delay:0ms">
-              <span class="ep-num">EPISODE 01</span>
-              <h4>The First Clash</h4>
-              <p>The factions are founded and the first border is drawn in blood, sweat, and redstone.</p>
-            </article>
-            <article class="episode reveal" style="--delay:100ms">
-              <span class="ep-num">EPISODE 02</span>
-              <h4>Broken Alliances</h4>
-              <p>A trusted ally switches sides at the worst possible moment. Who sold out the Vanguard?</p>
-            </article>
-            <article class="episode reveal" style="--delay:200ms">
-              <span class="ep-num">EPISODE 03</span>
-              <h4>The Siege of Ledger Hall</h4>
-              <p>Both factions converge on the neutral archive. Only one side walks away with the crown.</p>
-            </article>
+            <a class="episode reveal" style="--delay:0ms" href="https://youtu.be/l2x6iCNxrCw?si=c_qlA8iwjzYdMSLk" target="_blank" rel="noopener" aria-label="Watch Becoming The Strongest Player on This Hardcore SMP on YouTube">
+              <span class="ep-num">EPISODE 01 · 1/7/2026</span>
+              <h4>Becoming The Strongest Player on This Hardcore SMP</h4>
+              <p>Channel: TheKingSilva</p>
+              <span class="ep-watch">Watch on YouTube &rarr;</span>
+            </a>
+            <a class="episode reveal" style="--delay:100ms" href="https://youtu.be/GWtZao9URjE?si=uD1C_mBzOm2w8bQ3" target="_blank" rel="noopener" aria-label="Watch I Fought an ARMY of 1000 PLAYERS on YouTube">
+              <span class="ep-num">EPISODE 02 · 3/19/2026</span>
+              <h4>I Fought an ARMY of 1000 PLAYERS...</h4>
+              <p>Channel: TheKingSilva</p>
+              <span class="ep-watch">Watch on YouTube &rarr;</span>
+            </a>
+            <a class="episode reveal" style="--delay:200ms" href="https://youtu.be/fvK6AfqtznQ?si=40s9QuzqmY2UQCZj" target="_blank" rel="noopener" aria-label="Watch A Rivals SMP Christmas Special on YouTube">
+              <span class="ep-num">EPISODE 03 · 12/22/2026 · Christmas Eve release</span>
+              <h4>A Rivals SMP Christmas Special</h4>
+              <p>Channel: TheKingSilva</p>
+              <span class="ep-watch">Watch on YouTube &rarr;</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =======================================================
-         APPLICATIONS HUB
-         Three tracks: Creator, Editor, Staff. Editor shows the
-         high-demand and high-acceptance notices.
-         ======================================================= -->
     <section id="apply">
       <div class="container">
         <div class="section-head reveal">
@@ -1096,47 +790,34 @@
           <h2>Join the <span class="grad-text">roster</span></h2>
           <p>Apply as a creator to tell the rivalry's story, as an editor to cut it into legend, or as staff to keep the server running. Ages 13 and up can apply. Each form checks your details as you type and produces a copy-ready summary.</p>
         </div>
-
         <div class="apply-wrap">
-          <!-- Sidebar: track selector -->
           <aside class="apply-side glass reveal">
             <div class="tabs" role="tablist" aria-label="Application track">
               <button class="tab" role="tab" id="tab-creator" data-tab="creator" aria-controls="panel-creator" aria-selected="true">
                 <span class="ico" style="color: var(--red)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
                 </span>
-                <span class="tab-text">
-                  <strong>Creator Application</strong>
-                  <small>POV, clips &amp; content</small>
-                </span>
+                <span class="tab-text"><strong>Creator Application</strong><small>POV, clips &amp; content</small></span>
               </button>
               <button class="tab" role="tab" id="tab-editor" data-tab="editor" aria-controls="panel-editor" aria-selected="false" tabindex="-1">
                 <span class="ico" style="color: var(--gold)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
                 </span>
-                <span class="tab-text">
-                  <strong>Editor Application</strong>
-                  <small>Cuts, reels &amp; thumbnails</small>
-                </span>
-                <span class="tab-flag">Hot</span>
+                <span class="tab-text"><strong>Editor Application</strong><small>Cuts, reels &amp; thumbnails</small></span>
+                <span class="tab-flag">Urgent</span>
               </button>
               <button class="tab" role="tab" id="tab-staff" data-tab="staff" aria-controls="panel-staff" aria-selected="false" tabindex="-1">
                 <span class="ico" style="color: var(--sky)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </span>
-                <span class="tab-text">
-                  <strong>Staff Application</strong>
-                  <small>Moderation, events &amp; server</small>
-                </span>
+                <span class="tab-text"><strong>Staff Application</strong><small>Moderation, events &amp; server</small></span>
               </button>
             </div>
-
             <h4 class="req-title">Requirements</h4>
             <ul class="req-list" id="req-list"></ul>
             <span class="status-pill" id="status-pill">Applications open</span>
           </aside>
 
-          <!-- Form panels -->
           <div class="glass">
             <div class="panel active" role="tabpanel" id="panel-creator" aria-labelledby="tab-creator">
               <div class="panel-head">
@@ -1158,10 +839,10 @@
               <div class="track-notice">
                 <span class="urgent-badge" dir="ltr">
                   <span class="hot-dot" aria-hidden="true"></span>
-                  High demand &middot; <span class="ar" dir="rtl" lang="ar">محتاجين احتياج الأرض</span>
+                  High demand &middot; Urgent need for editors
                 </span>
                 <span class="accept-badge" dir="ltr">
-                  High acceptance rate &middot; <span class="ar" dir="rtl" lang="ar">نسبة القبول كبيرة</span>
+                  High acceptance rate &middot; Strong chance of approval
                 </span>
               </div>
               <form data-form="editor" novalidate></form>
@@ -1179,7 +860,6 @@
           </div>
         </div>
 
-        <!-- Discord hook: opens the same join step as the navbar button -->
         <div class="discord-hook reveal">
           <p><strong>Submit through Discord.</strong> Copy your summary, then post it in our applications channel. Staff review every application.</p>
           <button type="button" class="btn btn-discord btn-sm" data-discord-modal>Join the Discord &rarr;</button>
@@ -1187,12 +867,6 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         PRIVATE APPLICANT PORTAL
-         Create an account (Discord username required), sign in,
-         and see only your own applications and decisions.
-         Backed by Firebase Auth + Firestore.
-         ======================================================= -->
     <section id="portal">
       <div class="container">
         <div class="section-head reveal">
@@ -1200,10 +874,8 @@
           <h2>Your private <span class="grad-text">file</span></h2>
           <p>Create an account to save applications and track decisions. Only you and the RIVALS SMP staff and admins can see your file.</p>
         </div>
-
         <div class="portal-wrap">
           <aside class="glass portal-card reveal" id="auth-card" aria-live="polite"></aside>
-
           <div class="glass portal-card reveal" style="--delay:120ms">
             <h3 class="card-title">My file</h3>
             <p class="muted small">Status updates appear here after a staff member or admin reviews your application.</p>
@@ -1213,10 +885,6 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         STAFF & ADMIN REVIEW PANEL
-         Hidden until the signed-in account has an admins/{uid} doc.
-         ======================================================= -->
     <section id="admin" hidden>
       <div class="container">
         <div class="section-head reveal">
@@ -1224,21 +892,18 @@
           <h2>Review <span class="grad-text">submissions</span></h2>
           <p>Find any applicant, see every track they have submitted, and approve or reject applications. Each decision appears in the applicant's private file.</p>
         </div>
-
         <div class="glass admin-explainer reveal">
           <h3 class="card-title">How staff and admins see applications</h3>
           <ol class="explain-list">
-            <li><strong>New submissions arrive live.</strong> Every Creator, Editor, or Staff application saved from the site appears in the queue below as Pending, with the applicant's Discord username and ID. Editor submissions carry the high-demand and high-acceptance tags.</li>
-            <li><strong>Check whether someone already applied.</strong> Use <em>Check an applicant</em> to search by IGN, Discord username, Discord ID, email, or user UID. The result shows every track (Creator, Editor, Staff) with its status and date, or says "Not submitted".</li>
+            <li><strong>New submissions arrive live.</strong> Every Creator, Editor, or Staff application saved from the site appears in the queue below as Pending, with the applicant's Discord username and ID. Editor submissions carry the urgent-need and high-acceptance tags.</li>
+            <li><strong>Check whether someone already applied.</strong> Use <em>Check an applicant</em> to search by IGN, Discord username, Discord ID, email, or user UID. The result shows every track with its status and date, or says "Not submitted".</li>
             <li><strong>Open one applicant's submissions.</strong> Press <em>Show in queue</em> on any result to filter the queue to that person. Press <em>Show everyone</em> to clear the filter.</li>
-            <li><strong>Verify in Discord.</strong> Check the applicant in the server at <a href="https://discord.gg/jjExp8BTAD" target="_blank" rel="noopener" data-discord-link>discord.gg/jjExp8BTAD</a> before deciding. Match the Discord ID to the account they posted.</li>
-            <li><strong>Check the portfolio.</strong> For Editors, open the portfolio link and confirm the work matches the specialty before approving.</li>
+            <li><strong>Verify in Discord.</strong> Check the applicant in the server at <a href="https://discord.gg/jjExp8BTAD" target="_blank" rel="noopener" data-discord-link>discord.gg/jjExp8BTAD</a> before deciding.</li>
+            <li><strong>Check the portfolio.</strong> For Editors, open the portfolio link, or confirm there is none if the applicant chose "Don't have", and check the work matches the specialty.</li>
             <li><strong>Approve or reject with a reason.</strong> Approvals need next steps. The applicant's private file then shows the status, your reason, and the next steps, plus a button to join the Discord.</li>
             <li><strong>Manage acceptances in Discord.</strong> Roles, onboarding, and welcome messages happen in the Discord server. The portal is the official record of every decision.</li>
           </ol>
         </div>
-
-        <!-- Applicant lookup: answers "has this person already applied?" -->
         <div class="glass admin-panel reveal" id="lookup-panel">
           <h3 class="card-title lookup-panel-title">Check an applicant</h3>
           <p class="muted small">Search by IGN, Discord username, Discord ID, email, or user UID. Results list each track with its status and submission date.</p>
@@ -1251,8 +916,6 @@
           <p class="form-msg" id="lookup-msg" aria-live="polite"></p>
           <div class="lookup-results" id="lookup-results"></div>
         </div>
-
-        <!-- Submission queue -->
         <div class="glass admin-panel reveal" id="admin-queue">
           <div class="admin-toolbar">
             <div class="stat-row" id="admin-stats"></div>
@@ -1269,9 +932,6 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         TEAM
-         ======================================================= -->
     <section id="team">
       <div class="container">
         <div class="section-head reveal">
@@ -1279,45 +939,29 @@
           <h2>Built by the <span class="grad-text">crew</span></h2>
           <p>The people behind the scripts, thumbnails, rules, and the servers themselves.</p>
         </div>
-
         <div class="team-grid">
-          <!-- Replace the descriptions or add member names as needed -->
           <article class="card glass team-card r reveal" style="--delay:0ms">
-            <div class="team-icon r" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
+            <div class="team-icon r" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
             <h4>Scripter</h4>
             <p>Plugins, custom mechanics, and the systems that make every clash work.</p>
           </article>
-
           <article class="card glass team-card b reveal" style="--delay:80ms">
-            <div class="team-icon b" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            </div>
+            <div class="team-icon b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
             <h4>Thumbnail Maker</h4>
             <p>Eye-catching thumbnails and key art that make the rivalry impossible to scroll past.</p>
           </article>
-
           <article class="card glass team-card g reveal" style="--delay:160ms">
-            <div class="team-icon g" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
+            <div class="team-icon g" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
             <h4>Admin</h4>
             <p>Rules, fair play, dispute resolution, and keeping the Ledger honest.</p>
           </article>
-
           <article class="card glass team-card r reveal" style="--delay:240ms">
-            <div class="team-icon r" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            </div>
+            <div class="team-icon r" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
             <h4>POV &amp; Clips</h4>
             <p>Point-of-view footage, highlight reels, and the moments that become legend.</p>
           </article>
-
           <article class="card glass team-card b reveal" style="--delay:320ms">
-            <div class="team-icon b" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-            </div>
+            <div class="team-icon b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
             <h4>Web &amp; Server Setup</h4>
             <p>Hosting, server infrastructure, this website, and keeping the lights on 24/7.</p>
           </article>
@@ -1326,9 +970,6 @@
     </section>
   </main>
 
-  <!-- =======================================================
-       FOOTER
-       ======================================================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="#top" class="brand" aria-label="Back to top">
@@ -1346,14 +987,10 @@
         <li><a href="https://discord.gg/jjExp8BTAD" data-discord-link target="_blank" rel="noopener">Discord</a></li>
       </ul>
       <p class="footer-sign">Crafted with &hearts; by <strong>xavior_s</strong></p>
-      <p class="copyright">&copy; <span id="year"></span> RIVALS SMP (rivalsmp.com). All rivalries reserved.</p>
+      <p class="copyright">&copy; <span id="year"></span> rivalsmp.com. All rivalries reserved. &middot; by: rival team</p>
     </div>
   </footer>
 
-  <!-- =======================================================
-       JOIN DISCORD MODAL
-       Filled with a discord-step card each time it opens.
-       ======================================================= -->
   <dialog class="dc-modal" id="dc-modal" aria-labelledby="dc-title">
     <div class="dc-card">
       <button type="button" class="dc-close" data-close-modal aria-label="Close">&times;</button>
@@ -1369,95 +1006,36 @@
     /* =========================================================
        RIVALS SMP: SCRIPT
        Sections:
-         0. Config (site + Firebase)
+         0. Config
          1. Utilities and validation helpers
          2. Banner loading and impact effects
          3. Navbar behavior
          4. Scroll reveal
          5. Energy clash stage (canvas)
-         6. Discord join flow (modal, step card, copy)
-         7. Firebase loader and auth state
-         8. Private applicant portal (sign up/in, profile, my file)
-         9. Staff & admin review (queue, applicant lookup, decisions)
-         10. Application content (config-driven, 13+, Creator/Editor/Staff)
-         11. Application forms (validation, summary, private save)
-         12. Application tabs
-         13. Init
+         6. Discord join flow
+         7. Firebase loader and auth state (Part 3)
+         8. Private applicant portal (Part 3)
+         9. Staff & admin review (Part 3)
+         10. Application content (Part 3)
+         11. Application forms (Part 3)
+         12. Application tabs (Part 3)
+         13. Init (Part 3)
 
        FIREBASE SETUP
-       The config below is already filled in for the rival-smp-website project.
        1. Firebase console -> Authentication -> Sign-in method -> enable Email/Password.
-       2. Firestore Database -> create it, then paste the rules below
-          into Firestore -> Rules and publish.
-       3. Make yourself an admin: create an account on the site, copy your
-          user UID (the "Copy UID" button in your account card), then in
-          Firestore create a collection "admins" with a document ID equal
-          to that UID (any field, e.g. role: "admin").
-
-       FIRESTORE RULES (copy into Firestore -> Rules):
-       rules_version = '2';
-       service cloud.firestore {
-         match /databases/{database}/documents {
-
-           function isAdmin() {
-             return request.auth != null
-               && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
-           }
-
-           // Admins can only check their own admin record
-           match /admins/{adminId} {
-             allow get: if request.auth != null && request.auth.uid == adminId;
-             allow list, write: if false;
-           }
-
-           // Each applicant owns one profile. Discord username is required.
-           match /profiles/{uid} {
-             allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
-             allow create, update: if request.auth != null
-               && request.auth.uid == uid
-               && request.resource.data.uid == uid
-               && 'discordUsername' in request.resource.data
-               && request.resource.data.discordUsername is string
-               && request.resource.data.discordUsername.size() >= 2
-               && request.resource.data.keys().hasOnly(['uid', 'ign', 'discordUsername', 'discordId', 'email', 'updatedAt']);
-             allow delete: if false;
-           }
-
-           // Applicants see only their own applications. Admins see all.
-           match /applications/{appId} {
-             allow read: if request.auth != null
-               && (resource.data.uid == request.auth.uid || isAdmin());
-
-             allow create: if request.auth != null
-               && request.resource.data.uid == request.auth.uid
-               && request.resource.data.status == 'pending'
-               && request.resource.data.decisionReason == ''
-               && request.resource.data.nextSteps == ''
-               && request.resource.data.type in ['creator', 'editor', 'staff'];
-
-             // Only admins can decide, and only these fields may change
-             allow update: if isAdmin()
-               && request.resource.data.status in ['pending', 'approved', 'rejected']
-               && request.resource.data.diff(resource.data).affectedKeys()
-                    .hasOnly(['status', 'decisionReason', 'nextSteps', 'decidedAt', 'decidedBy']);
-
-             allow delete: if false;
-           }
-         }
-       }
+       2. Firestore Database -> create it, then publish the rules from the
+          Firestore Security Rules block (rivalsmp.com).
+       3. Add your UID to the "admins" collection (see instructions in that block).
        ========================================================= */
 
-    /* ---------- 0. CONFIG (edit these) ---------- */
+    /* ---------- 0. CONFIG ---------- */
     const CONFIG = {
-      // Official RIVALS SMP Discord invite
       DISCORD_INVITE: "https://discord.gg/jjExp8BTAD",
       SERVER_NAME: "RIVALS SMP",
       SERVER_DOMAIN: "rivalsmp.com",
-      // Minimum age for Creator, Editor, and Staff applications
       MIN_AGE: 13
     };
 
-    // Firebase web config for the rival-smp-website project
     const firebaseConfig = {
       apiKey: "AIzaSyCin6hf71vyJAEn5Ape3BIZvgl1dds6MNI",
       authDomain: "rival-smp-website.firebaseapp.com",
@@ -1475,25 +1053,19 @@
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
     const lerp = (a, b, t) => a + (b - a) * t;
     const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-    /* Shared validation rules */
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const DISCORD_RE = /^[a-z0-9_.]{2,32}$/i;
     const DISCORD_ID_RE = /^\d{17,20}$/;
     const IGN_RE = /^[A-Za-z0-9_]{3,16}$/;
 
-    /** Trims a Discord handle and drops a leading "@" so people can paste either form. */
     function normalizeDiscord(value) {
       return String(value ?? "").trim().replace(/^@/, "");
     }
 
-    /**
-     * Small DOM builder. Text is always set with textContent, so user-entered
-     * data can never inject HTML. Usage: h("p", { class: "x", text: "hi" }, child)
-     */
+    /** Builds DOM nodes. Text is always set with textContent, so input can never inject HTML. */
     function h(tag, props = {}, ...children) {
       const node = document.createElement(tag);
       for (const [key, value] of Object.entries(props)) {
@@ -1510,7 +1082,6 @@
       return node;
     }
 
-    /** Shows a short confirmation message at the bottom of the screen. */
     function toast(message) {
       const el = $("#toast");
       el.textContent = message;
@@ -1519,28 +1090,25 @@
       toast._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    /** Sets a message line with an optional kind: "ok", "err", or "warn". */
     function setMsg(el, text, kind = "") {
       if (!el) return;
       el.textContent = text;
       el.className = "form-msg" + (kind ? ` msg-${kind}` : "");
     }
 
-    /** Shows or clears an inline field error. Returns true when the field is valid. */
     function setFieldState(wrap, errEl, message) {
       wrap.classList.toggle("invalid", Boolean(message));
       errEl.textContent = message || "";
       return !message;
     }
 
-    /** Copies text to the clipboard, with a fallback for older browsers. */
     async function copyText(text) {
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(text);
           return true;
         }
-      } catch (_) { /* Fall through to the legacy method */ }
+      } catch (_) { /* fall through to legacy copy */ }
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "");
@@ -1554,35 +1122,23 @@
       return ok;
     }
 
-    /* ---------- 2. BANNER ----------
-       Each [data-banner] element gets two states:
-         - .is-loaded when ./assets/rivals-banner.png loads successfully
-         - otherwise the styled "RI" / "VALS" fallback stays visible.
-       The clash timeline calls triggerBannerImpact() so every banner flashes
-       in sync with the sparks. */
+    /* ---------- 2. BANNER ---------- */
     function initBanners() {
       $$("[data-banner]").forEach(box => {
         const img = box.querySelector("img");
         if (!img) return;
         const markLoaded = () => box.classList.add("is-loaded");
         const markMissing = () => box.classList.remove("is-loaded");
-
         img.addEventListener("load", markLoaded);
         img.addEventListener("error", markMissing);
-
-        // Handles images that finished loading before this script ran (cache)
-        if (img.complete) {
-          img.naturalWidth > 0 ? markLoaded() : markMissing();
-        }
+        if (img.complete) img.naturalWidth > 0 ? markLoaded() : markMissing();
       });
     }
 
-    /** Briefly flashes every banner when the rivals clash. */
     function triggerBannerImpact() {
       if (prefersReducedMotion) return;
       $$("[data-banner]").forEach(box => {
         box.classList.remove("impact");
-        // Force reflow so the animation restarts on each impact
         void box.offsetWidth;
         box.classList.add("impact");
       });
@@ -1594,25 +1150,20 @@
       const links = $("#nav-links");
       const toggle = $("#menu-toggle");
 
-      // Add a background once the page scrolls
       const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
       onScroll();
       window.addEventListener("scroll", onScroll, { passive: true });
 
-      // Mobile menu toggle
       toggle.addEventListener("click", () => {
         const open = links.classList.toggle("open");
         toggle.setAttribute("aria-expanded", String(open));
         toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       });
-      // Close the menu after picking a link
       $$(".nav-links a").forEach(a => a.addEventListener("click", () => {
         links.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
       }));
 
-      // Highlight the nav link for the section currently in view
-      const sections = $$("main section[id]");
       const navObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
@@ -1621,7 +1172,7 @@
           });
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
-      sections.forEach(s => navObserver.observe(s));
+      $$("main section[id]").forEach(s => navObserver.observe(s));
     }
 
     /* ---------- 4. SCROLL REVEAL ---------- */
@@ -1635,27 +1186,23 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target); // Reveal once, then stop watching
+            obs.unobserve(entry.target);
           }
         });
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       items.forEach(el => io.observe(el));
     }
 
-    /* ---------- 5. ENERGY CLASH STAGE ----------
-       Canvas-only showcase. Red and blue energy arcs race in from opposite
-       edges, meet in a gold impact burst with shockwave rings, then ease back.
-       Light waves and a pulsing core sit underneath. Nothing is drawn as a
-       figure. The loop runs only while the stage is on screen. */
+    /* ---------- 5. ENERGY CLASH STAGE ---------- */
     function initClashShowcase() {
       const stage = $("#stage");
       const canvas = $("#clash-canvas");
       if (!stage || !canvas) return;
       const ctx = canvas.getContext("2d");
 
-      const CYCLE_MS = 3600;   // One full approach, clash, and settle loop
-      const CLASH_AT = 0.58;   // Fraction of the cycle where the arcs meet
-      const MAX_SPARKS = 240;  // Upper bound on particles for performance
+      const CYCLE_MS = 3600;
+      const CLASH_AT = 0.58;
+      const MAX_SPARKS = 240;
 
       let W = 0, H = 0, DPR = 1;
       let sparks = [];
@@ -1666,12 +1213,9 @@
       let rafId = null;
       let startTime = null;
 
-      /** Eases the arcs in during the approach (0 to 1). */
       const approach = t => (t >= CLASH_AT ? 1 : easeInOut(t / CLASH_AT));
-      /** Eases the arcs back after the clash (0 to 1). */
       const settle = t => (t < CLASH_AT ? 0 : easeInOut((t - CLASH_AT) / (1 - CLASH_AT)));
 
-      /** Sizes the canvas to the stage, accounting for high-DPI screens. */
       function resize() {
         const r = stage.getBoundingClientRect();
         DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -1680,19 +1224,16 @@
         canvas.width = Math.round(W * DPR);
         canvas.height = Math.round(H * DPR);
         ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        // Reduced-motion users get a static frame, redrawn after a resize
         if (prefersReducedMotion) drawFrame(CLASH_AT * CYCLE_MS);
       }
 
-      /** Adds a burst of sparks and two shockwave rings at the impact point. */
       function spawnImpact(cx, cy, now) {
         const palette = ["#facc15", "#facc15", "#fde68a", "#fef3c7", "#ffffff", "#ff2a55", "#38bdf8"];
         for (let i = 0; i < 60; i++) {
           const angle = Math.random() * Math.PI * 2;
           const speed = 1.5 + Math.random() * 6.5;
           sparks.push({
-            x: cx,
-            y: cy,
+            x: cx, y: cy,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - 1.2,
             life: 1,
@@ -1705,11 +1246,6 @@
         rings.push({ t0: now, delay: 0, rgb: "255,42,85" }, { t0: now, delay: 90, rgb: "56,189,248" });
       }
 
-      /**
-       * Draws one glowing energy arc from an origin to a tip. The arc wobbles
-       * like live current. Several strokes stack to form a soft glow around a
-       * bright core, with a gold hot spot at the tip.
-       */
       function drawArc(x0, y0, x1, y1, rgb, intensity, phase, now) {
         const SEG = 32;
         ctx.beginPath();
@@ -1722,20 +1258,11 @@
           else ctx.lineTo(x, y);
         }
         ctx.lineCap = "round";
-        ctx.strokeStyle = `rgba(${rgb},${0.08 * intensity})`;
-        ctx.lineWidth = 16;
-        ctx.stroke();
-        ctx.strokeStyle = `rgba(${rgb},${0.25 * intensity})`;
-        ctx.lineWidth = 6;
-        ctx.stroke();
-        ctx.strokeStyle = `rgba(${rgb},${0.95 * intensity})`;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.strokeStyle = `rgba(255,255,255,${0.6 * intensity})`;
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
+        ctx.strokeStyle = `rgba(${rgb},${0.08 * intensity})`; ctx.lineWidth = 16; ctx.stroke();
+        ctx.strokeStyle = `rgba(${rgb},${0.25 * intensity})`; ctx.lineWidth = 6; ctx.stroke();
+        ctx.strokeStyle = `rgba(${rgb},${0.95 * intensity})`; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = `rgba(255,255,255,${0.6 * intensity})`; ctx.lineWidth = 0.8; ctx.stroke();
 
-        // Hot tip, gold at the centre and fading out
         const g = ctx.createRadialGradient(x1, y1, 0, x1, y1, 16);
         g.addColorStop(0, `rgba(250,204,21,${0.9 * intensity})`);
         g.addColorStop(0.4, `rgba(${rgb},${0.45 * intensity})`);
@@ -1746,7 +1273,6 @@
         ctx.fill();
       }
 
-      /** Draws four slow light waves that shift from red through gold to blue. */
       function drawWaves(now, intensity) {
         const rows = [0.34, 0.44, 0.56, 0.66];
         rows.forEach((row, k) => {
@@ -1756,7 +1282,6 @@
           grad.addColorStop(0.5, `rgba(250,204,21,${0.18 * intensity})`);
           grad.addColorStop(0.7, `rgba(56,189,248,${0.22 * intensity})`);
           grad.addColorStop(1, "rgba(56,189,248,0)");
-
           ctx.beginPath();
           for (let x = 0; x <= W; x += 8) {
             const y = H * row + Math.sin(x * 0.011 + now * 0.0009 * (k + 1) + k * 1.3) * H * 0.035;
@@ -1769,7 +1294,6 @@
         });
       }
 
-      /** Draws one frame of the energy clash. */
       function drawFrame(now) {
         const elapsed = now - startTime;
         const cycle = Math.floor(elapsed / CYCLE_MS);
@@ -1779,10 +1303,8 @@
         const s = settle(t);
         const cx = W / 2;
         const cy = H / 2;
-        // Energy builds as the arcs approach, flares at impact, then settles
         const intensity = clashing ? 1 - s * 0.45 : 0.3 + 0.7 * a;
 
-        // Fire the impact once per cycle: sparks, rings, and the banner flash
         if (clashing && lastImpactCycle !== cycle) {
           lastImpactCycle = cycle;
           impactTime = now;
@@ -1792,11 +1314,8 @@
 
         ctx.clearRect(0, 0, W, H);
         ctx.globalCompositeOperation = "lighter";
-
-        // Background light waves
         drawWaves(now, intensity);
 
-        // Arcs race in from the edges, then pull back slightly after impact
         const tipFactor = clashing ? 1 - s * 0.55 : 0.25 + 0.75 * a;
         const redX0 = -W * 0.02, redY0 = H * 0.40;
         const blueX0 = W * 1.02, blueY0 = H * 0.60;
@@ -1805,7 +1324,6 @@
         drawArc(redX0, redY0, redTipX, cy - H * 0.02, "255,42,85", intensity, 0, now);
         drawArc(blueX0, blueY0, blueTipX, cy + H * 0.02, "56,189,248", intensity, 2.1, now);
 
-        // Pulsing central core
         const pulse = 0.5 + 0.5 * Math.sin(now * 0.0045);
         const coreR = W * (0.05 + 0.012 * pulse + (clashing ? 0.03 * (1 - s) : 0));
         const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 2.2);
@@ -1818,7 +1336,6 @@
         ctx.arc(cx, cy, coreR * 2.2, 0, Math.PI * 2);
         ctx.fill();
 
-        // Impact flash, fading quickly after the clash
         const sinceImpact = (now - impactTime) / 520;
         if (sinceImpact >= 0 && sinceImpact < 1) {
           const r = W * (0.05 + sinceImpact * 0.2);
@@ -1832,11 +1349,10 @@
           ctx.fill();
         }
 
-        // Shockwave rings, expanding and fading
         rings = rings.filter(ring => {
           const age = (now - ring.t0 - ring.delay) / 900;
-          if (age < 0) return true;   // Not started yet
-          if (age >= 1) return false; // Finished, remove
+          if (age < 0) return true;
+          if (age >= 1) return false;
           ctx.strokeStyle = `rgba(${ring.rgb},${0.7 * (1 - age)})`;
           ctx.lineWidth = 2.2 * (1 - age) + 0.4;
           ctx.beginPath();
@@ -1845,7 +1361,6 @@
           return true;
         });
 
-        // Gold sparks with gravity
         for (let i = sparks.length - 1; i >= 0; i--) {
           const p = sparks[i];
           p.x += p.vx;
@@ -1868,33 +1383,27 @@
         ctx.globalCompositeOperation = "source-over";
       }
 
-      /** Main loop. Runs only while the stage is visible. */
       function loop(now) {
         if (!running) return;
         if (startTime === null) startTime = now;
         drawFrame(now);
         rafId = requestAnimationFrame(loop);
       }
-
       function start() {
         if (running) return;
         running = true;
         rafId = requestAnimationFrame(loop);
       }
-
       function stop() {
         running = false;
         if (rafId) cancelAnimationFrame(rafId);
       }
 
-      // Reduced motion: use a fixed start time so resize() can draw a static frame
       if (prefersReducedMotion) startTime = 0;
       resize();
       window.addEventListener("resize", resize, { passive: true });
-
       if (prefersReducedMotion) return;
 
-      // Pause when off-screen or when the tab is hidden
       const io = new IntersectionObserver(entries => {
         entries.forEach(e => (e.isIntersecting ? start() : stop()));
       }, { threshold: 0.05 });
@@ -1905,22 +1414,10 @@
       });
     }
 
-    /* ---------- 6. DISCORD JOIN FLOW ----------
-       - The navbar "Join Discord" button and the hook button open a modal
-         with the invite, a copy button, and clear join steps.
-       - Generating an application reveals the same step card under the
-         summary, so the user knows to join and post it.
-       - Portal approvals show a direct Discord button in the applicant's file.
-       - All Discord links point to CONFIG.DISCORD_INVITE. */
-
-    /** Clones the step card template and fills in the invite link and text. */
+    /* ---------- 6. DISCORD JOIN FLOW ---------- */
     function createDiscordStep() {
-      const node = document
-        .getElementById("discord-step-tpl")
-        .content.firstElementChild.cloneNode(true);
-      node.querySelectorAll("[data-invite-text]").forEach(el => {
-        el.textContent = CONFIG.DISCORD_INVITE;
-      });
+      const node = document.getElementById("discord-step-tpl").content.firstElementChild.cloneNode(true);
+      node.querySelectorAll("[data-invite-text]").forEach(el => { el.textContent = CONFIG.DISCORD_INVITE; });
       node.querySelectorAll("[data-invite-link]").forEach(a => {
         a.href = CONFIG.DISCORD_INVITE;
         a.target = "_blank";
@@ -1929,7 +1426,6 @@
       return node;
     }
 
-    /** Opens the join modal with a fresh step card. */
     function openDiscordModal() {
       const modal = $("#dc-modal");
       $("#dc-modal-body").replaceChildren(createDiscordStep());
@@ -1937,31 +1433,23 @@
       else modal.setAttribute("open", "");
     }
 
-    /** Closes the join modal. */
     function closeDiscordModal() {
       const modal = $("#dc-modal");
       if (typeof modal.close === "function") modal.close();
       else modal.removeAttribute("open");
     }
 
-    /** Wires up the modal, its close controls, and all Discord triggers. */
     function initDiscordFlow() {
       const modal = $("#dc-modal");
-
-      // Close buttons and clicks on the backdrop (the dialog itself, not the card)
       modal.addEventListener("click", e => {
         if (e.target === modal || e.target.closest("[data-close-modal]")) closeDiscordModal();
       });
-
-      // Any element marked data-discord-modal opens the join step instead of navigating
       document.addEventListener("click", e => {
         const trigger = e.target.closest("[data-discord-modal]");
         if (!trigger) return;
         e.preventDefault();
         openDiscordModal();
       });
-
-      // One-click copy for every invite copy button
       document.addEventListener("click", async e => {
         const btn = e.target.closest("[data-copy-invite]");
         if (!btn) return;
@@ -1976,7 +1464,6 @@
       });
     }
 
-    /** Points every static Discord link at the configured invite URL. */
     function initDiscordLinks() {
       $$("[data-discord-link]").forEach(a => {
         a.href = CONFIG.DISCORD_INVITE;
@@ -1985,33 +1472,27 @@
       });
     }
 
-    /* ---------- 7. FIREBASE LOADER & AUTH STATE ----------
-       Firebase loads from its official CDN only when configured. If the
-       config is still the placeholder or the CDN fails, the rest of the
-       site keeps working and the portal shows a clear setup message. */
-
-    /** Firebase is configured once every value is replaced from the placeholder. */
+      /* ---------- 7. FIREBASE LOADER & AUTH STATE ---------- */
     function isFirebaseConfigured() {
       return !Object.values(firebaseConfig).some(v => String(v).startsWith("YOUR_"));
     }
 
-    let fb = null;               // { auth, db, authApi, fsApi } once loaded
-    let fbLoadFailed = false;    // Set when the configured SDK fails to load
-    let currentUser = null;      // Firebase user, or null when signed out
-    let profile = null;          // profiles/{uid} data for the signed-in user
-    let isAdmin = false;         // True when admins/{uid} exists
-    let myApps = [];             // Applicant's own applications
-    let allApps = [];            // All applications (staff and admins only)
-    let allProfiles = [];        // All profiles (staff and admins only)
-    let adminFilter = "pending"; // Current queue filter
-    let queueUid = null;         // When set, the queue shows one applicant only
-    let lookupQuery = "";        // Current applicant lookup text
-    let authMode = "signin";     // "signin" or "signup"
+    let fb = null;
+    let fbLoadFailed = false;
+    let currentUser = null;
+    let profile = null;
+    let isAdmin = false;
+    let myApps = [];
+    let allApps = [];
+    let allProfiles = [];
+    let adminFilter = "pending";
+    let queueUid = null;
+    let lookupQuery = "";
+    let authMode = "signin";
     let unsubApps = null;
     let unsubAdmin = null;
     let unsubProfiles = null;
 
-    /** Loads the Firebase modules and initialises the app. Returns null on failure. */
     async function loadFirebase() {
       if (!isFirebaseConfigured()) return null;
       try {
@@ -2034,7 +1515,6 @@
       }
     }
 
-    /** Runs whenever someone signs in or out. Loads their profile, staff/admin status, and files. */
     async function handleAuthChange(user) {
       currentUser = user;
       [unsubApps, unsubAdmin, unsubProfiles].forEach(fn => fn?.());
@@ -2073,14 +1553,12 @@
       renderAdmin();
     }
 
-    /** Shows or hides the staff & admin section and its nav link. */
     function setAdminUI(show) {
       const section = $("#admin");
       if (section) section.hidden = !show;
       $$("[data-admin-link]").forEach(li => { li.hidden = !show; });
     }
 
-    /** Fills blank Discord username fields in all application forms from the saved profile. */
     function prefillDiscord() {
       if (!profile?.discordUsername) return;
       ["creator-discord", "editor-discord", "staff-discord"].forEach(id => {
@@ -2089,7 +1567,6 @@
       });
     }
 
-    /** Turns Firebase error codes into plain language. */
     function friendlyError(err) {
       const map = {
         "auth/invalid-email": "That email address doesn't look right.",
@@ -2107,8 +1584,6 @@
     }
 
     /* ---------- 8. PRIVATE APPLICANT PORTAL ---------- */
-
-    /** Subscribes to the applicant's own applications only (enforced by rules too). */
     function subscribeApplicant(uid) {
       const { db, fsApi } = fb;
       const q = fsApi.query(fsApi.collection(db, "applications"), fsApi.where("uid", "==", uid));
@@ -2119,12 +1594,10 @@
         renderMyFile();
       }, err => {
         console.error(err);
-        const list = $("#my-file-list");
-        list.replaceChildren(h("p", { class: "empty msg-err", text: friendlyError(err) }));
+        $("#my-file-list").replaceChildren(h("p", { class: "empty msg-err", text: friendlyError(err) }));
       });
     }
 
-    /** Subscribes to every application and every profile, newest first. Staff and admins only. */
     function subscribeAdmin() {
       const { db, fsApi } = fb;
       const q = fsApi.query(fsApi.collection(db, "applications"), fsApi.orderBy("createdAt", "desc"));
@@ -2139,13 +1612,11 @@
       }, err => console.error(err));
     }
 
-    /** Converts a Firestore timestamp to milliseconds. Pending writes count as "now". */
     function tsMillis(ts) {
       if (ts && typeof ts.toMillis === "function") return ts.toMillis();
       return Date.now();
     }
 
-    /** Formats a Firestore timestamp for display. */
     function fmtDate(ts) {
       if (ts && typeof ts.toDate === "function") return ts.toDate().toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
       return "just now";
@@ -2157,39 +1628,27 @@
       rejected: { label: "Rejected", cls: "b-rejected" }
     };
 
-    /**
-     * Demand and acceptance notices for the Editor track. Returns an empty
-     * array for other tracks, so callers can always spread the result.
-     */
+    /** Urgent-need and high-acceptance badges for the Editor track only. */
     function editorBadges(type, small = true) {
       if (type !== "editor") return [];
       const size = small ? " sm" : "";
       return [
         h("span", { class: `urgent-badge${size}`, dir: "ltr" },
           h("span", { class: "hot-dot", "aria-hidden": "true" }),
-          "High demand · ",
-          h("span", { class: "ar", dir: "rtl", lang: "ar", text: "محتاجين احتياج الأرض" })
+          "High demand · Urgent need for editors"
         ),
         h("span", { class: `accept-badge${size}`, dir: "ltr" },
-          "High acceptance rate · ",
-          h("span", { class: "ar", dir: "rtl", lang: "ar", text: "نسبة القبول كبيرة" })
+          "High acceptance rate · Strong chance of approval"
         )
       ];
     }
 
-    /** Renders the sign-in / create-account card, the account card, or a setup notice. */
     function renderAuthCard() {
       const card = $("#auth-card");
       card.replaceChildren();
 
       if (!isFirebaseConfigured()) {
-        card.append(
-          h("h3", { class: "card-title", text: "Private portal setup needed" }),
-          h("div", { class: "notice" },
-            h("p", { text: "The private applicant portal needs a Firebase project. Until then, applications still generate a copy-ready summary for Discord." }),
-            h("p", { class: "small" }, "Open the script section and replace every ", h("code", { text: "YOUR_..." }), " value in ", h("code", { text: "firebaseConfig" }), ". The setup steps and Firestore rules are in the comment block at the top of the script.")
-          )
-        );
+        card.append(h("h3", { class: "card-title", text: "Private portal setup needed" }));
         return;
       }
       if (!fb) {
@@ -2204,7 +1663,7 @@
 
       if (currentUser) {
         const needsDiscord = !profile?.discordUsername;
-        card.append(...[
+        card.append(
           h("h3", { class: "card-title", text: "Your account" }),
           h("p", { class: "small muted", text: "Signed in as" }),
           h("p", { class: "acct-email", text: currentUser.email || "Signed in" }),
@@ -2214,10 +1673,7 @@
           profileForm(),
           h("div", { class: "acct-row", style: "margin-top:14px" },
             h("span", { class: "small muted", text: isAdmin ? "Staff & admin access: on" : "Applicant account" }),
-            h("button", {
-              type: "button", class: "btn btn-ghost btn-sm",
-              onclick: () => fb.authApi.signOut(fb.auth)
-            }, "Sign out")
+            h("button", { type: "button", class: "btn btn-ghost btn-sm", onclick: () => fb.authApi.signOut(fb.auth) }, "Sign out")
           ),
           h("div", { class: "uid-box" },
             h("p", { class: "small muted", text: "Your user ID (UID). Staff and admins can find you with it." }),
@@ -2230,10 +1686,9 @@
                   toast(ok ? "UID copied." : "Copy failed. Select the UID and copy it manually.");
                 }
               }, "Copy UID")
-            ),
-            isAdmin ? null : h("p", { class: "small muted", style: "margin-top:10px", text: "Staff and admins get a review panel once the site owner grants access." })
+            )
           )
-        ].filter(Boolean));
+        );
         return;
       }
 
@@ -2247,7 +1702,6 @@
       );
     }
 
-    /** Segmented control that switches between sign in and create account. */
     function authToggle() {
       const option = (mode, label) => h("button", {
         type: "button",
@@ -2261,10 +1715,6 @@
       );
     }
 
-    /**
-     * Sign in and create-account form. Sign-up adds confirm password and a
-     * required Discord username, and validates every field before any request.
-     */
     function authForm() {
       const isSignup = authMode === "signup";
       const msg = h("p", { class: "form-msg", role: "status" });
@@ -2279,7 +1729,6 @@
           hint ? h("span", { class: "hint", text: hint }) : null,
           err
         );
-        // Clear the error as soon as the person edits the field
         input.addEventListener("input", () => setFieldState(wrap, err, ""));
         refs[key] = { input, err, wrap };
         return wrap;
@@ -2299,17 +1748,15 @@
       if (isSignup) {
         children.push(
           field("confirm", "Confirm password", { type: "password", required: true, autocomplete: "new-password", placeholder: "Type it again" }),
-          field("discordUsername", "Discord username", {
-            type: "text", required: true, maxlength: "32", placeholder: "e.g. redfox.yt"
-          }, "Required. Staff use this to find and verify you in the server."),
-          field("discordId", "Discord ID (optional)", {
-            type: "text", inputmode: "numeric", maxlength: "20", placeholder: "17 to 20 digits"
-          }, "Turn on Developer Mode, right-click your name, then Copy User ID."),
+          field("discordUsername", "Discord username", { type: "text", required: true, maxlength: "32", placeholder: "e.g. redfox.yt" },
+            "Required. Staff use this to find and verify you in the server."),
+          field("discordId", "Discord ID (optional)", { type: "text", inputmode: "numeric", maxlength: "20", placeholder: "17 to 20 digits" },
+            "Turn on Developer Mode, right-click your name, then Copy User ID."),
           field("ign", "Minecraft IGN (optional)", { type: "text", maxlength: "16", placeholder: "e.g. RedFox_07" })
         );
       }
 
-      const form = h("form", {
+      return h("form", {
         class: "auth-form",
         novalidate: true,
         onsubmit: async e => {
@@ -2355,7 +1802,6 @@
             } else {
               await fb.authApi.signInWithEmailAndPassword(fb.auth, email, password);
             }
-            // The auth listener re-renders the portal on success
           } catch (err) {
             console.error(err);
             setMsg(msg, friendlyError(err), "err");
@@ -2364,14 +1810,8 @@
           }
         }
       }, ...children, msg, submit);
-
-      return form;
     }
 
-    /**
-     * Writes the profile created during sign-up, including the required Discord
-     * username. Runs right after account creation so the portal opens fully set up.
-     */
     async function saveSignupProfile(user, data) {
       const { db, fsApi } = fb;
       await fsApi.setDoc(fsApi.doc(db, "profiles", user.uid), {
@@ -2382,14 +1822,12 @@
         discordId: data.discordId,
         updatedAt: fsApi.serverTimestamp()
       }, { merge: true });
-
       profile = { ign: data.ign, discordUsername: data.discordUsername, discordId: data.discordId, email: user.email || "" };
       prefillDiscord();
       renderAuthCard();
       renderMyFile();
     }
 
-    /** Profile form: IGN, Discord username (required), and Discord ID linked to the account. */
     function profileForm() {
       const p = profile || {};
       const msg = h("p", { class: "form-msg" });
@@ -2416,7 +1854,7 @@
           try {
             const { db, fsApi } = fb;
             await fsApi.setDoc(fsApi.doc(db, "profiles", currentUser.uid), {
-              uid: currentUser.uid, ign, discordUsername, discordId, updatedAt: fsApi.serverTimestamp()
+              uid: currentUser.uid, email: currentUser.email || "", ign, discordUsername, discordId, updatedAt: fsApi.serverTimestamp()
             }, { merge: true });
             profile = { ...(profile || {}), ign, discordUsername, discordId };
             prefillDiscord();
@@ -2443,12 +1881,10 @@
       );
     }
 
-    /** Renders the applicant's own files: status, admin reason, next steps, Discord button. */
     function renderMyFile() {
       const list = $("#my-file-list");
       if (!list) return;
       list.replaceChildren();
-
       if (!isFirebaseConfigured() || !fb || !currentUser) {
         list.append(h("p", { class: "empty", text: "Create an account or sign in to see your private file." }));
         return;
@@ -2460,7 +1896,6 @@
       myApps.forEach(app => list.append(applicantCard(app)));
     }
 
-    /** One application in the applicant's private file. */
     function applicantCard(app) {
       const meta = STATUS[app.status] || STATUS.pending;
       const title = APPLICATIONS[app.type]?.title || "Application";
@@ -2482,12 +1917,7 @@
             h("p", {}, h("strong", { text: "Approved. " }), "Welcome to the roster."),
             h("p", {}, h("strong", { text: "Admin reason: " }), app.decisionReason || "No reason was recorded."),
             h("p", {}, h("strong", { text: "Next steps: " }), app.nextSteps || "Join the Discord server to complete onboarding."),
-            h("a", {
-              class: "btn btn-discord btn-sm",
-              href: CONFIG.DISCORD_INVITE,
-              target: "_blank",
-              rel: "noopener"
-            }, "Join the Discord →")
+            h("a", { class: "btn btn-discord btn-sm", href: CONFIG.DISCORD_INVITE, target: "_blank", rel: "noopener" }, "Join the Discord →")
           )
         );
       } else if (app.status === "rejected") {
@@ -2498,35 +1928,18 @@
           )
         );
       } else {
-        children.push(
-          h("p", { class: "small muted", text: "Your application is in review. This file updates here as soon as a staff member or admin decides." })
-        );
+        children.push(h("p", { class: "small muted", text: "Your application is in review. This file updates here as soon as a staff member or admin decides." }));
       }
-
       return h("article", { class: "sub-card" }, ...children);
     }
 
-    /** Wires the portal's initial render. Forms are rebuilt on every auth change. */
-    function initPortal() {
-      renderAuthCard();
-      renderMyFile();
-    }
-
     /* ---------- 9. STAFF & ADMIN REVIEW ---------- */
-
-    /**
-     * Builds one record per person by combining profiles and applications.
-     * allApps is newest first, so the first application seen per track is the latest.
-     */
     function buildPeople() {
       const map = new Map();
-      const ensure = (uid, seed = {}) => {
-        if (!map.has(uid)) {
-          map.set(uid, { uid, email: "", ign: "", discordUsername: "", discordId: "", apps: {}, ...seed });
-        }
+      const ensure = uid => {
+        if (!map.has(uid)) map.set(uid, { uid, email: "", ign: "", discordUsername: "", discordId: "", apps: {} });
         return map.get(uid);
       };
-
       allProfiles.forEach(p => {
         const person = ensure(p.uid);
         person.email = person.email || p.email || "";
@@ -2534,7 +1947,6 @@
         person.discordUsername = person.discordUsername || p.discordUsername || "";
         person.discordId = person.discordId || p.discordId || "";
       });
-
       allApps.forEach(a => {
         const person = ensure(a.uid);
         person.email = person.email || a.applicantEmail || "";
@@ -2543,23 +1955,18 @@
         person.discordId = person.discordId || a.discordId || "";
         if (!person.apps[a.type]) person.apps[a.type] = a;
       });
-
       return [...map.values()];
     }
 
-    /** Finds people whose UID, email, IGN, Discord details, or application ID match the search text. */
     function searchPeople(query) {
       const needle = query.toLowerCase().replace(/^@/, "").trim();
       return buildPeople().filter(p => {
-        const haystack = [
-          p.uid, p.email, p.ign, p.discordUsername, p.discordId,
-          ...Object.values(p.apps).map(a => a.id)
-        ].join(" ").toLowerCase();
+        const haystack = [p.uid, p.email, p.ign, p.discordUsername, p.discordId, ...Object.values(p.apps).map(a => a.id)]
+          .join(" ").toLowerCase();
         return haystack.includes(needle);
       });
     }
 
-    /** Renders the applicant lookup results. Shows a clear message when nobody matches. */
     function renderLookup() {
       const box = $("#lookup-results");
       if (!box) return;
@@ -2568,7 +1975,6 @@
         setMsg($("#lookup-msg"), "");
         return;
       }
-
       const results = searchPeople(lookupQuery);
       if (!results.length) {
         setMsg($("#lookup-msg"), `No match for "${lookupQuery}".`, "warn");
@@ -2577,12 +1983,10 @@
         ));
         return;
       }
-
       setMsg($("#lookup-msg"), `${results.length} match${results.length === 1 ? "" : "es"} for "${lookupQuery}".`, "ok");
       results.slice(0, 25).forEach(p => box.append(personCard(p)));
     }
 
-    /** One person in the lookup results, with status for each track. */
     function personCard(p) {
       const hasAccount = allProfiles.some(x => x.uid === p.uid);
       const submitted = Object.keys(p.apps).length;
@@ -2608,10 +2012,8 @@
             h("h4", { text: p.discordUsername ? `@${p.discordUsername}` : (p.ign || "Unnamed applicant") }),
             h("span", { class: "small muted", text: hasAccount ? "Registered account" : "No account on file" })
           ),
-          h("span", {
-            class: `badge ${submitted ? "b-approved" : "b-none"}`,
-            text: submitted ? `${submitted} of 3 tracks submitted` : "No applications yet"
-          })
+          h("span", { class: `badge ${submitted ? "b-approved" : "b-none"}`,
+            text: submitted ? `${submitted} of 3 tracks submitted` : "No applications yet" })
         ),
         h("dl", { class: "dl" },
           h("dt", { text: "IGN" }), h("dd", { text: p.ign || "Not provided" }),
@@ -2622,13 +2024,11 @@
         h("div", { class: "track-list" }, ...tracks),
         submitted
           ? h("div", { class: "ds-actions" },
-              h("button", { type: "button", class: "btn btn-ghost btn-sm", onclick: () => showInQueue(p.uid) }, "Show in queue")
-            )
+              h("button", { type: "button", class: "btn btn-ghost btn-sm", onclick: () => showInQueue(p.uid) }, "Show in queue"))
           : null
       );
     }
 
-    /** Filters the queue to one applicant and scrolls to it. */
     function showInQueue(uid) {
       queueUid = uid;
       adminFilter = "all";
@@ -2636,7 +2036,6 @@
       $("#admin-queue")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
     }
 
-    /** Shows a bar above the queue when it is filtered to one applicant. */
     function renderQueueScope() {
       const box = $("#admin-queue-scope");
       if (!box) return;
@@ -2647,14 +2046,10 @@
         || queueUid;
       box.append(h("div", { class: "queue-scope" },
         h("span", { text: `Showing submissions for ${who}.` }),
-        h("button", {
-          type: "button", class: "btn btn-ghost btn-sm",
-          onclick: () => { queueUid = null; renderAdmin(); }
-        }, "Show everyone")
+        h("button", { type: "button", class: "btn btn-ghost btn-sm", onclick: () => { queueUid = null; renderAdmin(); } }, "Show everyone")
       ));
     }
 
-    /** Renders the staff and admin queue with counts, filters, and decision cards. */
     function renderAdmin() {
       const list = $("#admin-list");
       const stats = $("#admin-stats");
@@ -2671,9 +2066,7 @@
         h("span", { class: "badge b-pending", text: `Editors pending ${editorPending}` })
       );
 
-      $$("[data-filter]").forEach(btn => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.filter === adminFilter));
-      });
+      $$("[data-filter]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.filter === adminFilter)));
 
       renderQueueScope();
       renderLookup();
@@ -2681,8 +2074,7 @@
       list.replaceChildren();
       if (!isAdmin) return;
       const items = allApps.filter(a =>
-        (adminFilter === "all" || a.status === adminFilter) &&
-        (!queueUid || a.uid === queueUid)
+        (adminFilter === "all" || a.status === adminFilter) && (!queueUid || a.uid === queueUid)
       );
       if (!items.length) {
         list.append(h("p", { class: "empty", text: "No submissions in this view." }));
@@ -2691,7 +2083,6 @@
       items.forEach(app => list.append(adminCard(app)));
     }
 
-    /** One submission in the queue, with decision controls. */
     function adminCard(app) {
       const cfg = APPLICATIONS[app.type] || { title: "Application", fields: [] };
       const answers = app.answers || {};
@@ -2742,7 +2133,6 @@
       );
     }
 
-    /** Saves a staff or admin decision to Firestore. Rules allow only the decision fields to change. */
     async function decide(app, status, ctx) {
       const reason = ctx.reason.value.trim();
       const next = ctx.next.value.trim();
@@ -2762,11 +2152,9 @@
           decidedAt: fsApi.serverTimestamp(),
           decidedBy: currentUser.uid
         });
-        setMsg(ctx.msg,
-          status === "approved"
-            ? "Approved. The applicant's file now shows the reason, next steps, and Discord button."
-            : "Rejected. The applicant's file now shows your reason.",
-          "ok");
+        setMsg(ctx.msg, status === "approved"
+          ? "Approved. The applicant's file now shows the reason, next steps, and Discord button."
+          : "Rejected. The applicant's file now shows your reason.", "ok");
         toast(status === "approved" ? "Application approved." : "Application rejected.");
       } catch (err) {
         console.error(err);
@@ -2776,7 +2164,6 @@
       }
     }
 
-    /** Wires the queue filters and the applicant lookup form. */
     function initAdmin() {
       $$("[data-filter]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2797,7 +2184,6 @@
         }
         renderLookup();
       });
-
       $("#lookup-clear").addEventListener("click", () => {
         lookupQuery = "";
         lookupInput.value = "";
@@ -2806,11 +2192,7 @@
       });
     }
 
-    /* ---------- 10. APPLICATION CONTENT ----------
-       Config-driven: edit fields or requirements here and the forms rebuild.
-       Creator, Editor, and Staff all use CONFIG.MIN_AGE (13+). */
-
-    /** Age rule shared by all applications. */
+    /* ---------- 10. APPLICATION CONTENT (13+) ---------- */
     function ageRule(v) {
       const n = Number(v);
       if (!Number.isInteger(n) || n < 1 || n > 99) return "Enter your age as a whole number.";
@@ -2818,7 +2200,6 @@
       return null;
     }
 
-    /** Shared rule for portfolio, channel, and profile links. */
     function httpLinkRule(v) {
       try {
         const u = new URL(v);
@@ -2848,9 +2229,10 @@
           { name: "age", label: `Age (${CONFIG.MIN_AGE}+)`, type: "number", required: true, placeholder: String(CONFIG.MIN_AGE),
             hint: `Applicants must be ${CONFIG.MIN_AGE} or older.`, validate: ageRule },
           { name: "platform", label: "Main Platform", type: "select", required: true,
-            options: ["YouTube", "TikTok", "Twitch", "Instagram", "Other"] },
-          { name: "channel", label: "Channel or Profile Link", type: "url", required: true, placeholder: "https://",
-            hint: "Must start with http:// or https://", validate: httpLinkRule },
+            options: ["YouTube", "TikTok", "Twitch", "Instagram", "Other", "Don't have"] },
+          { name: "channel", label: "Channel or Profile Link", type: "url", required: false, placeholder: "https://",
+            hint: "Leave blank if you pick \"Don't have\" above or tick the box below.",
+            validate: v => (v ? httpLinkRule(v) : null), optionalLink: true },
           { name: "followers", label: "Followers / Subscribers", type: "number", required: true, placeholder: "0",
             validate: v => (Number.isInteger(Number(v)) && Number(v) >= 0 ? null : "Enter a whole number of 0 or more.") },
           { name: "focus", label: "Content Focus", type: "select", required: true,
@@ -2864,10 +2246,10 @@
       },
       editor: {
         title: "Editor Application",
-        statusLabel: "Editor applications open · high demand",
+        statusLabel: "Editor applications open · urgent need",
         requirements: [
           `At least ${CONFIG.MIN_AGE} years old (${CONFIG.MIN_AGE}+)`,
-          "Portfolio with at least 3 finished edits or cuts",
+          "Portfolio with at least 3 finished edits or cuts (or a sample on request)",
           "Comfortable with a video editor (Premiere, DaVinci, CapCut, or similar)",
           "Able to turn a clip around within 48 hours",
           "Good sense of pacing, sound design, and rivalry storytelling",
@@ -2884,8 +2266,9 @@
             options: ["Premiere Pro", "DaVinci Resolve", "CapCut", "After Effects", "Other"] },
           { name: "specialty", label: "Editing Specialty", type: "select", required: true,
             options: ["POV Edits", "Highlight Reels", "Long-form Episodes", "Shorts & Reels", "Thumbnails & Graphics"] },
-          { name: "portfolio", label: "Portfolio Link", type: "url", required: true, placeholder: "https://",
-            hint: "Link to your best edits (YouTube, Drive, Streamable, or similar).", validate: httpLinkRule },
+          { name: "portfolio", label: "Portfolio Link", type: "url", required: false, placeholder: "https://",
+            hint: "Link to your best edits. Leave blank if you pick \"Don't have\" above or tick the box below.",
+            validate: v => (v ? httpLinkRule(v) : null), optionalLink: true },
           { name: "turnaround", label: "Typical Turnaround", type: "select", required: true,
             options: ["Within 24 hours", "Within 48 hours", "Within 1 week"] },
           { name: "availability", label: "Weekly Availability", type: "select", required: true,
@@ -2930,8 +2313,6 @@
     };
 
     /* ---------- 11. APPLICATION FORMS ---------- */
-
-    /** Builds the form fields for one application type from the config above. */
     function renderForm(key) {
       const form = $(`form[data-form="${key}"]`);
       const config = APPLICATIONS[key];
@@ -3009,6 +2390,23 @@
             count.textContent = `0 / ${field.maxLength}`;
             wrap.append(count);
           }
+
+          if (field.optionalLink) {
+            const row = document.createElement("label");
+            row.className = "check";
+            const box = document.createElement("input");
+            box.type = "checkbox";
+            box.id = `${id}-dont`;
+            box.addEventListener("change", () => {
+              input.disabled = box.checked;
+              if (box.checked) input.value = "";
+              validateField(form, field);
+            });
+            const txt = document.createElement("span");
+            txt.textContent = "Don't have one";
+            row.append(box, txt);
+            wrap.append(row);
+          }
         }
 
         const err = document.createElement("span");
@@ -3019,7 +2417,6 @@
         form.append(wrap);
       });
 
-      // Action row
       const actions = document.createElement("div");
       actions.className = "form-actions";
       actions.innerHTML = `
@@ -3029,7 +2426,6 @@
           <button type="submit" class="btn btn-primary">Generate Summary</button>
         </div>`;
 
-      // Output area: summary, copy, save status, then the Discord step card
       const output = document.createElement("div");
       output.className = "output";
       output.setAttribute("aria-live", "polite");
@@ -3049,16 +2445,19 @@
       form.append(actions, output);
     }
 
-    /** Validates a single field, updates its UI, and returns true when valid. */
     function validateField(form, field) {
       const wrap = form.querySelector(`[data-field="${field.name}"]`);
-      const input = wrap.querySelector("input, select, textarea");
+      const input = wrap.querySelector("input:not([type=checkbox]), select, textarea, input[type=checkbox]");
       const errEl = wrap.querySelector(".error");
       let message = null;
 
+      const formKey = form.dataset.form;
+      const dontBox = document.getElementById(`${formKey}-${field.name}-dont`);
+      const skipLink = field.optionalLink && dontBox?.checked;
+
       if (field.type === "checkbox") {
         if (!input.checked) message = "You must accept this to continue.";
-      } else {
+      } else if (!skipLink) {
         const value = input.value.trim();
         if (field.required && !value) {
           message = "This field is required.";
@@ -3071,15 +2470,14 @@
         }
       }
 
-      const filled = field.type === "checkbox" ? input.checked : input.value.trim() !== "";
+      const filled = field.type === "checkbox" ? input.checked : (skipLink || input.value.trim() !== "");
       wrap.classList.toggle("invalid", Boolean(message));
       wrap.classList.toggle("valid", !message && filled);
-      input.setAttribute("aria-invalid", String(Boolean(message)));
+      if (input.setAttribute) input.setAttribute("aria-invalid", String(Boolean(message)));
       errEl.textContent = message || "";
       return !message;
     }
 
-    /** Builds the copy-ready summary text from the validated answers. */
     function buildSummary(key, data) {
       const config = APPLICATIONS[key];
       const line = "-".repeat(44);
@@ -3092,7 +2490,7 @@
       ];
       config.fields.forEach(f => {
         if (f.type === "checkbox") return;
-        const value = String(data[f.name] ?? "").trim();
+        const value = String(data[f.name] ?? "").trim() || "Don't have";
         lines.push(`${f.label}:`);
         lines.push(value.includes("\n") ? value : `  ${value}`);
         lines.push("");
@@ -3103,10 +2501,6 @@
       return lines.join("\n");
     }
 
-    /**
-     * Saves an application to Firestore under the signed-in applicant.
-     * Starts as "pending". Only a staff member or admin can change the status.
-     */
     async function saveApplication(type, data) {
       const { db, fsApi } = fb;
       return fsApi.addDoc(fsApi.collection(db, "applications"), {
@@ -3126,7 +2520,6 @@
       });
     }
 
-    /** Decides what to tell the applicant about saving, then saves when possible. */
     async function handleSave(type, data, el) {
       if (!isFirebaseConfigured()) {
         return setMsg(el, "Private filing is not set up yet. Copy the summary and post it in Discord.", "warn");
@@ -3151,21 +2544,19 @@
       }
     }
 
-    /** Wires up validation, submission, reset, and copy for one form. */
     function initForm(key) {
       const form = $(`form[data-form="${key}"]`);
       const config = APPLICATIONS[key];
+      form.dataset.form = key;
       const output = form.querySelector(".output");
       const outputBox = form.querySelector("[data-output]");
       const discordSlot = form.querySelector(".discord-slot");
       const saveStatus = form.querySelector("[data-save-status]");
 
-      // Live validation: validate on blur, then re-validate while typing once touched
       config.fields.forEach(field => {
         const input = form.querySelector(`#${key}-${field.name}`);
         const counter = form.querySelector(`[data-count="${field.name}"]`);
         let touched = false;
-
         input.addEventListener("blur", () => { touched = true; validateField(form, field); });
         const liveEvent = (field.type === "select" || field.type === "checkbox") ? "change" : "input";
         input.addEventListener(liveEvent, () => {
@@ -3174,7 +2565,6 @@
         });
       });
 
-      // Submit: validate everything, build the summary, reveal the Discord step, then save
       form.addEventListener("submit", async e => {
         e.preventDefault();
         let firstInvalid = null;
@@ -3192,11 +2582,12 @@
           return;
         }
 
-        // Collect validated answers
         const data = {};
         config.fields.forEach(field => {
           const input = form.querySelector(`#${key}-${field.name}`);
-          data[field.name] = field.type === "checkbox" ? input.checked : input.value.trim();
+          if (field.type === "checkbox") data[field.name] = input.checked;
+          else if (field.optionalLink && document.getElementById(`${key}-${field.name}-dont`)?.checked) data[field.name] = "";
+          else data[field.name] = input.value.trim();
         });
 
         outputBox.value = buildSummary(key, data);
@@ -3207,13 +2598,11 @@
         toast("Summary ready. Join the Discord and post it to finish.");
       });
 
-      // Copy summary button
       form.querySelector("[data-copy]").addEventListener("click", async () => {
         const ok = await copyText(outputBox.value);
         toast(ok ? "Summary copied to clipboard." : "Copy failed. Select the text and copy manually.");
       });
 
-      // Reset button
       form.querySelector("[data-reset]").addEventListener("click", () => {
         form.reset();
         config.fields.forEach(field => {
@@ -3222,6 +2611,12 @@
           wrap.querySelector(".error").textContent = "";
           const counter = wrap.querySelector(".char-count");
           if (counter) counter.textContent = `0 / ${field.maxLength}`;
+          if (field.optionalLink) {
+            const input = form.querySelector(`#${key}-${field.name}`);
+            input.disabled = false;
+            const box = document.getElementById(`${key}-${field.name}-dont`);
+            if (box) box.checked = false;
+          }
         });
         output.classList.remove("show");
         outputBox.value = "";
@@ -3233,8 +2628,6 @@
     }
 
     /* ---------- 12. APPLICATION TABS ---------- */
-
-    /** Sets up the Creator / Editor / Staff tabs with keyboard arrow navigation. */
     function initTabs() {
       const tabs = $$(".tab[role='tab']");
       const panels = $$("[role='tabpanel']");
@@ -3253,7 +2646,6 @@
           p.classList.toggle("active", show);
           p.hidden = !show;
         });
-        // Update the requirements list and status line for the active track
         reqList.innerHTML = "";
         APPLICATIONS[key].requirements.forEach(r => {
           const li = document.createElement("li");
@@ -3281,7 +2673,6 @@
       document.documentElement.classList.add("js");
       $("#year").textContent = new Date().getFullYear();
 
-      // Synchronous UI first, so the site is usable even if Firebase is slow or blocked
       initBanners();
       initNavbar();
       initScrollReveal();
@@ -3299,9 +2690,9 @@
 
       initAdmin();
       setAdminUI(false);
-      initPortal();
+      renderAuthCard();
+      renderMyFile();
 
-      // Firebase connects last; the auth listener drives the portal and staff/admin views
       fb = await loadFirebase();
       if (fb) {
         fb.authApi.onAuthStateChanged(fb.auth, handleAuthChange);
